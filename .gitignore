@@ -1,0 +1,15 @@
+# Data, checkpoints and runtime outputs stay on Kaggle (private inputs)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.dcm
+data/
+cache/
+outputs/
