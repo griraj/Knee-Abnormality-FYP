@@ -1,6 +1,6 @@
 # Module 1 M3 report notes
 
-These notes summarize the completed exploratory experiments recorded in Module 1 through Version 15. Integrate them into the university report template with the saved CSVs and figures. They do not establish that every criterion in an unseen M3 rubric has been met.
+These notes summarize the completed exploratory experiments recorded in Module 1 through Version 18 (plane-level fusion added in Version 18). Integrate them into the university report template with the saved CSVs and figures. They do not establish that every criterion in an unseen M3 rubric has been met.
 
 ## Dataset and target limitations
 
@@ -22,9 +22,23 @@ Matched mean, max and learned gated-attention pooling were evaluated with the sa
 
 The primary attention-minus-mean AUROC contrast was **-0.011280**, conditional 95% interval **[-0.056300, 0.040553]**. Attention did not improve the observed performance; mean pooling was retained. This is a negative ablation result, not evidence that attention cannot help other tasks or larger datasets. The fusion run's mean-pooling model is distinct from the preceding expanded comparison run; do not interchange their reported scores.
 
+## Plane-level fusion ablation
+
+The GPU Kaggle run completed all 27 models (three modes, three seeds, three folds), seven missing-plane scenarios and image-path checkpoint replays. The updated verification reproduced the Version 10 frozen ResNet18 control for every seed, with maximum probability difference below 3e-8. Version 11 used separately re-encoded slice features and is informational context, not the exact replication reference. The within-experiment comparisons share the same features.
+
+Mean macro AUROC across seeds was **0.568025 for concat**, **0.578585 for late fusion**, and **0.556259 for cross-plane attention**. Mean average precision was **0.434870**, **0.446143**, and **0.429585**. Late fusion averages the available planes' logits, not probabilities; it is inspired by MRNet rather than reproducing MRNet.
+
+For primary seed 42, late-minus-concat AUROC was **-0.001120**, conditional 95% interval **[-0.045672, 0.042546]**. Cross-plane attention-minus-concat was **-0.021218**, interval **[-0.050048, 0.006426]**. Neither contrast establishes an improvement. The seed-mean late-fusion score and the primary-seed contrast summarize different quantities. Retain concat as the simpler selected design, without claiming it is statistically superior.
+
+The mean absolute attention gate was **0.412689**, so gates did not remain at zero; this alone does not establish useful or clinically meaningful cross-plane reasoning. Missing-plane results are saved in the scenario summary and are descriptive. All models were trained with complete planes. Only 58 expert studies support evaluation, and patient grouping remains unverified.
+
+## MRNet-style baseline (GPU run deferred to FYP-2)
+
+`mrnet_baseline` re-implements the MRNet architecture (Bien et al., 2018): per-plane ImageNet AlexNet, fully fine-tuned with Adam (lr 1e-5, weight decay 0.01), spatial average then max pooling over slices, and per-target logistic regression over the three plane probabilities, fitted on outer-training experts only. It uses this project's folds, sample schedules, masked loss, four epochs and seeds. Deviations: a 12-target head per plane, eight sampled 224-px slices, no augmentation. It is not a reproduction of the published MRNet results. For FYP-2: **fill from `m3_mrnet_baseline/seed_summary.csv`, `paired_primary_seed_intervals.csv`, `logistic_combiner_coefficients.csv` and `efficiency_same_session.csv` after the run.**
+
 ## Research comparison
 
-The saved comparison covers MRNet, CoPAS, KAMRNet and gated attention MIL. Describe their task definitions, model choices, cohorts and validation designs, using the source-linked research comparison saved in Version 11. These are contextual comparisons, not reproductions of the published systems or a valid cross-dataset leaderboard. Only the local mean/max/attention ablation shares this project's data and protocol.
+The saved comparison covers MRNet, CoPAS, KAMRNet and gated attention MIL. Describe their task definitions, model choices, cohorts and validation designs, using the source-linked research comparison saved in Version 11. These are contextual comparisons, not reproductions of the published systems or a valid cross-dataset leaderboard. Only the local slice-pooling (mean/max/attention) and plane-fusion (concat/late/cross-plane attention) ablations share this project's data and protocol.
 
 ## Explanations and missing-plane evaluation
 
@@ -46,4 +60,4 @@ This is an offline replay interface generated from fresh verified checkpoint inf
 
 ## Recommended concluding claim
 
-Module 1 demonstrates a reproducible experimental pipeline for the available RSNA knee MRI labels, including matched model comparison, learned fusion evaluation, attribution, missing-plane testing, efficiency measurements and an integrated research demonstration. The small expert cohort, unsupported secondary targets, weak-label uncertainty and lack of external validation limit the conclusions. The work does not demonstrate reliable superiority of ResNet18 or attention fusion and does not establish clinical suitability.
+Module 1 demonstrates a reproducible experimental pipeline for the available RSNA knee MRI labels, including matched model comparison, slice-level and plane-level fusion ablations (feature, late and cross-plane attention), attribution, missing-plane testing, efficiency measurements and an integrated research demonstration. The small expert cohort, unsupported secondary targets, weak-label uncertainty and lack of external validation limit the conclusions. The work does not demonstrate reliable superiority of ResNet18, attention-based slice or plane fusion, or late fusion and does not establish clinical suitability.

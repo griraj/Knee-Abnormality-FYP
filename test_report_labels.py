@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from m3_report_labels import TARGETS, parse_statuses, wilson_lower, build_fold_training_labels
+from report_labels import TARGETS, parse_statuses, wilson_lower, build_fold_training_labels
 
 
 class ReportLabelTests(unittest.TestCase):

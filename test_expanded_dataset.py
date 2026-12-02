@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import pandas as pd
-from m3_expanded_dataset import DATA_TARGETS, DATA_PLANES, map_expanded_training_inputs
+from expanded_dataset import DATA_TARGETS, DATA_PLANES, map_expanded_training_inputs
 
 
 class ExpandedDatasetTests(unittest.TestCase):

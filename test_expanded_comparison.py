@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-tree = ast.parse(Path('m3_expanded_comparison.py').read_text())
+tree = ast.parse(Path('expanded_comparison.py').read_text())
 function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'expanded_sampling_schedule')
 namespace = {'np': np, 'EXP_EPOCHS': 4, 'EXP_BATCH': 4}
 exec(compile(ast.Module(body=[function], type_ignores=[]), '<sampling>', 'exec'), namespace)
