@@ -1,0 +1,58 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements-ci.txt
+      - name: Syntax check all Python sources and notebooks
+        run: |
+          python - <<'EOF'
+          import ast, json, pathlib, sys
+          bad = []
+          for p in pathlib.Path('.').glob('*.py'):
+              try: ast.parse(p.read_text(encoding='utf-8'))
+              except SyntaxError as e: bad.append(f'{p}: {e}')
+          for p in pathlib.Path('.').glob('*.ipynb'):
+              nb = json.loads(p.read_text(encoding='utf-8'))
+              for i, c in enumerate(nb['cells']):
+                  if c['cell_type'] == 'code':
+                      src = ''.join(c['source'])
+                      src = '\n'.join('pass' if l.lstrip().startswith(('!', '%')) else l for l in src.splitlines())
+                      try: ast.parse(src)
+                      except SyntaxError as e: bad.append(f'{p} cell {i}: {e}')
+          print('\n'.join(bad) or 'all sources parse')
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Unit tests
+        run: python -m unittest -v test_report_labels test_expanded_dataset test_expanded_comparison test_plane_fusion test_mrnet_baseline
+      - name: Source manifest hashes
+        run: |
+          python - <<'EOF'
+          import hashlib, json, pathlib, sys
+          m = json.loads(pathlib.Path('SOURCE_MANIFEST.json').read_text(encoding='utf-8'))
+          # Git may convert line endings on checkout, so accept LF or CRLF forms of each file.
+          def forms(b):
+              lf = b.replace(b'\r\n', b'\n')
+              return {b, lf, lf.replace(b'\n', b'\r\n')}
+          bad = [f['path'] for f in m['files']
+                 if f['sha256'] not in {hashlib.sha256(x).hexdigest() for x in forms(pathlib.Path(f['path']).read_bytes())}]
+          print('mismatched:', bad or 'none')
+          sys.exit(1 if bad else 0)
+          EOF

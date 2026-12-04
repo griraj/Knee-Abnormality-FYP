@@ -1,0 +1,4 @@
+# CPU dependencies for the unit tests (torch is installed separately from the CPU wheel index).
+numpy
+pandas
+scikit-learn
