@@ -21,15 +21,15 @@ Read next
   3. SUBMISSION_CHECKLIST.md  remaining submission actions
 
 Evidence
-  Saved notebook: Module 1, Version 18 (plane-level fusion)
+  Saved notebook: Module 1, Version 19 (plane-level fusion)
   https://www.kaggle.com/code/griraj/module-1
-  Executed copy with outputs: evidence/module-1_version18_executed.ipynb
+  Executed copy with outputs: evidence/module-1_version19_executed.ipynb
   release.ipynb verifies saved evidence without retraining.
   Private checkpoints and expert MRI cache (owner must grant access):
   https://www.kaggle.com/datasets/griraj/module-1-m3-version-11-private-artifacts
 
 Demo
-  Open m3_integrated_demo/index.html from the Version 18 outputs in a browser
+  Open m3_integrated_demo/index.html from the Version 19 outputs in a browser
   (report Chapter 9). It replays predictions from verified checkpoint inference.
 
 Notes

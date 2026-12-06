@@ -1,228 +1,228 @@
 {
-  "status": "code_packaged",
-  "scope": "Curated source and documentation only; no MRI data, labels, reports, weights or runtime outputs.",
-  "syntax_verified_python_files": 25,
-  "syntax_verified_notebook_code_cells": 39,
-  "files": [
-    {
-      "path": "README.md",
-      "bytes": 12422,
-      "sha256": "457ea2f98b675fe913a0a6648ef31d3c2706aada6b2b30474af0bed4622abdc8"
-    },
-    {
-      "path": "REPORT_NOTES.md",
-      "bytes": 9772,
-      "sha256": "3277776eddcd2b645c9552c5b6d6ccaa7dfd89420d2d3de644fdadbd5f6afade"
-    },
-    {
-      "path": "SUBMISSION_CHECKLIST.md",
-      "bytes": 4390,
-      "sha256": "a3b4334ad17da7418b4ab9ebd5af592746210621e6e8a8362afbc00686caa9b6"
-    },
-    {
-      "path": "module1.py",
-      "bytes": 16336,
-      "sha256": "57166e29867728ba6023f78dbc55f657477a5a3b00a9afaf048a68a111ed823f"
-    },
-    {
-      "path": "train_resnet18.py",
-      "bytes": 11031,
-      "sha256": "61c8e5c6d2dd074303c4510bfcfb6da0c82253c4f7cb59dd64f05f69ea4b2f4a"
-    },
-    {
-      "path": "module1.ipynb",
-      "bytes": 34501,
-      "sha256": "f328cbd63508f8b8e191147bc6762d288d492a4ebd8d6ea022d46fdc21e715d9"
-    },
-    {
-      "path": "controlled_comparison.py",
-      "bytes": 15377,
-      "sha256": "f37d4ef4876869343f52340019724e942fc4727e18758fa9103fb569a2325eb8"
-    },
-    {
-      "path": "report_labels.py",
-      "bytes": 13220,
-      "sha256": "ce6d98f68edbc0dd377e6d9ffbd1c9525c09a3736285cd779d86b50fd291a517"
-    },
-    {
-      "path": "expanded_dataset.py",
-      "bytes": 7021,
-      "sha256": "c38091b7b4398cfcd40b8ca0716d7b0b3738df1cfd42a328b2f7d7c13f3626fb"
-    },
-    {
-      "path": "final_audit.py",
-      "bytes": 4651,
-      "sha256": "ad45b3c368a6ebc699cfd074c9a9785c5319c73884bc2a49bcfc6e412300e5c2"
-    },
-    {
-      "path": "comparison_and_label_expansion.ipynb",
-      "bytes": 56593,
-      "sha256": "0c4657fb339973f05e7d40b0c87a881243dd99ce7b4b3d18b5c6336610dea259"
-    },
-    {
-      "path": "expanded_comparison.py",
-      "bytes": 20057,
-      "sha256": "659553383bc37a9fa996fcc90fa40b4a5750f7179bbf28722e5cf8afd507a65f"
-    },
-    {
-      "path": "expanded_results_audit.py",
-      "bytes": 4829,
-      "sha256": "d429bf20ba7c150be24600b62430ea1aed6ccbbb2dc0d1ec883ce82634a1fe36"
-    },
-    {
-      "path": "expanded_training.ipynb",
-      "bytes": 59748,
-      "sha256": "0279a96fc87f992efdf721f07c557c539c1803b023c382b1cb370bd4c7e403e4"
-    },
-    {
-      "path": "slice_fusion.py",
-      "bytes": 20194,
-      "sha256": "3dca1bdc195c7a8e3a7915028d3792676d20e54b158d6344c9876dba64b99cf7"
-    },
-    {
-      "path": "fusion_research_audit.py",
-      "bytes": 11775,
-      "sha256": "72de17709600f5c242685b48aa50980d97a449cd3c3316c4adc14e1ce0ab2233"
-    },
-    {
-      "path": "fusion_and_research.ipynb",
-      "bytes": 41869,
-      "sha256": "704050fd0d729d924c976b01a02c9a37b51fde2e67b361e98142c0c4ae276ed5"
-    },
-    {
-      "path": "gradcam.py",
-      "bytes": 10090,
-      "sha256": "855019a7a998dec61cd913315f0874bf4c02c7652253615b44cb1aa8129ad334"
-    },
-    {
-      "path": "gradcam.ipynb",
-      "bytes": 18202,
-      "sha256": "1714fe7cea2d09744e04c2b6e7e4a46a365d9aa646fa927ccca38113dc6fb831"
-    },
-    {
-      "path": "missing_planes.py",
-      "bytes": 10763,
-      "sha256": "69a4b5870906c12c48715c1ee1974d4b64bdceae834088d9edfaac7fee6cabe8"
-    },
-    {
-      "path": "missing_planes.ipynb",
-      "bytes": 18654,
-      "sha256": "e2e4a5cf5592f9520e8a89f4f0675c5e60d0ebeef62154eb7f02e922191863f3"
-    },
-    {
-      "path": "efficiency.py",
-      "bytes": 10749,
-      "sha256": "e475428ede734b905712d7a881c63344e39f12e153db8b91462fcc68c8078351"
-    },
-    {
-      "path": "efficiency.ipynb",
-      "bytes": 18894,
-      "sha256": "c30224f91e42a6ef91d3e39f47f56f92a47195d68a5b3271989ed56a886f6f4b"
-    },
-    {
-      "path": "integrated_demo.py",
-      "bytes": 16497,
-      "sha256": "ba198e63d0a3021a2213903cd8d277365840b817b6179a5515c60aeaa47611ef"
-    },
-    {
-      "path": "integrated_demo.ipynb",
-      "bytes": 24397,
-      "sha256": "1d07c316ed89d36fba9b1635ec6276dcb124f3e76bba1b3d684bcac4dbb88fac"
-    },
-    {
-      "path": "demo_runner.py",
-      "bytes": 6801,
-      "sha256": "7346a81679395f4d9a5cc2d753ef2223726067b5082e71b388ded30fb48c0678"
-    },
-    {
-      "path": "demo_template.html",
-      "bytes": 7883,
-      "sha256": "fcd2b6a8dd08b1d25305b9589f89e94f3a4193b02f5a3165fd518ad9bc99fca1"
-    },
-    {
-      "path": "verify_outputs.py",
-      "bytes": 3795,
-      "sha256": "5dc6e8acbbd1ca479adb6bebaf9e8b8bc8f88d9306d93d49ce77e264846357ef"
-    },
-    {
-      "path": "release_audit.py",
-      "bytes": 7654,
-      "sha256": "915da6a9bf24c5748d623075b52e35a01c4b823f4ed47fccdb782ee68c1f3230"
-    },
-    {
-      "path": "test_report_labels.py",
-      "bytes": 3952,
-      "sha256": "20591395a83a7aa84482cd50c6d0558b358e1aae2a204a50535310ef1188cf82"
-    },
-    {
-      "path": "test_expanded_dataset.py",
-      "bytes": 3275,
-      "sha256": "3fc216c44adbe841f1ac82a7bd9788c1a698db1ac88a6b2311e45bc8948ccf2d"
-    },
-    {
-      "path": "test_expanded_comparison.py",
-      "bytes": 1680,
-      "sha256": "938dd6237b4df984ea3136b77f70ee9eec25e172bf23f2b12e1baa247bcd61cd"
-    },
-    {
-      "path": "plane_fusion.py",
-      "bytes": 35577,
-      "sha256": "cae4dd57303c16e1f9489255c89e34e24e81bc3d9c5e27fd86b5a215ffe2c645"
-    },
-    {
-      "path": "plane_fusion.ipynb",
-      "bytes": 46126,
-      "sha256": "273de0fbc66f83ac1471be510e31364f3feb72bb5d069c20359ff79fd461f121"
-    },
-    {
-      "path": "test_plane_fusion.py",
-      "bytes": 3739,
-      "sha256": "4cb015c1325797b56cc0f579cfcf62b5a9f1ca544202d0e91a5a76a37738ab3a"
-    },
-    {
-      "path": "plane_fusion_kaggle_setup.py",
-      "bytes": 44471,
-      "sha256": "97de3533d4f89bfb566e86e04eeaa021ce6d74f5675874e3db784b159345a3f6"
-    },
-    {
-      "path": "mrnet_baseline.py",
-      "bytes": 26672,
-      "sha256": "c94282e78a62e6e633a0eac46699b6bd673e7ce4b8731f08cbcfd8614a571c0d"
-    },
-    {
-      "path": "mrnet_baseline.ipynb",
-      "bytes": 80284,
-      "sha256": "e066e3e2be9e0a92c43d5d5ce228414577eb28ab33e74d1b5cbcd10a596eca3d"
-    },
-    {
-      "path": "test_mrnet_baseline.py",
-      "bytes": 3384,
-      "sha256": "0ffc4fa31876d46adb620b70a534e6daa9e15e9339189cb523935181cf7b6f76"
-    },
-    {
-      "path": "report/references.bib",
-      "bytes": 4875,
-      "sha256": "cff6f6aeae743fc6c3bcf36b2ada74ba9abc526058545dc3e896b432dc395548"
-    },
-    {
-      "path": "report/FYP1-FinalReport.tex",
-      "bytes": 72430,
-      "sha256": "c9ea7cee95af5ea97fdebd89772ac1bd610bac3d16ce6455e8c25f84c6f0036b"
-    },
-    {
-      "path": "report/diagrams.tex",
-      "bytes": 14252,
-      "sha256": "e1c8d8793ec9548b5a771fb041666b920b22345639ef5bf59f6d5e201e433cd4"
-    },
-    {
-      "path": ".github/workflows/tests.yml",
-      "bytes": 2368,
-      "sha256": "b8a68070331bf491f9ea53720cb55bf577f24ff05e3cfbe92dd153fa10d1c992"
-    },
-    {
-      "path": "requirements-ci.txt",
-      "bytes": 122,
-      "sha256": "d6d4c96dfe4f50afd9bd08b44b94c8921323368818d325ce21c90d9158a8c8d0"
-    }
-  ]
+    "status":  "code_packaged",
+    "scope":  "Curated source and documentation only; no MRI data, labels, reports, weights or runtime outputs.",
+    "syntax_verified_python_files":  25,
+    "syntax_verified_notebook_code_cells":  39,
+    "files":  [
+                  {
+                      "path":  "README.md",
+                      "bytes":  12422,
+                      "sha256":  "457ea2f98b675fe913a0a6648ef31d3c2706aada6b2b30474af0bed4622abdc8"
+                  },
+                  {
+                      "path":  "REPORT_NOTES.md",
+                      "bytes":  9772,
+                      "sha256":  "3277776eddcd2b645c9552c5b6d6ccaa7dfd89420d2d3de644fdadbd5f6afade"
+                  },
+                  {
+                      "path":  "SUBMISSION_CHECKLIST.md",
+                      "bytes":  4390,
+                      "sha256":  "a3b4334ad17da7418b4ab9ebd5af592746210621e6e8a8362afbc00686caa9b6"
+                  },
+                  {
+                      "path":  "module1.py",
+                      "bytes":  16336,
+                      "sha256":  "57166e29867728ba6023f78dbc55f657477a5a3b00a9afaf048a68a111ed823f"
+                  },
+                  {
+                      "path":  "train_resnet18.py",
+                      "bytes":  11031,
+                      "sha256":  "61c8e5c6d2dd074303c4510bfcfb6da0c82253c4f7cb59dd64f05f69ea4b2f4a"
+                  },
+                  {
+                      "path":  "module1.ipynb",
+                      "bytes":  34501,
+                      "sha256":  "f328cbd63508f8b8e191147bc6762d288d492a4ebd8d6ea022d46fdc21e715d9"
+                  },
+                  {
+                      "path":  "controlled_comparison.py",
+                      "bytes":  15377,
+                      "sha256":  "f37d4ef4876869343f52340019724e942fc4727e18758fa9103fb569a2325eb8"
+                  },
+                  {
+                      "path":  "report_labels.py",
+                      "bytes":  13220,
+                      "sha256":  "ce6d98f68edbc0dd377e6d9ffbd1c9525c09a3736285cd779d86b50fd291a517"
+                  },
+                  {
+                      "path":  "expanded_dataset.py",
+                      "bytes":  7021,
+                      "sha256":  "c38091b7b4398cfcd40b8ca0716d7b0b3738df1cfd42a328b2f7d7c13f3626fb"
+                  },
+                  {
+                      "path":  "final_audit.py",
+                      "bytes":  4651,
+                      "sha256":  "ad45b3c368a6ebc699cfd074c9a9785c5319c73884bc2a49bcfc6e412300e5c2"
+                  },
+                  {
+                      "path":  "comparison_and_label_expansion.ipynb",
+                      "bytes":  56593,
+                      "sha256":  "0c4657fb339973f05e7d40b0c87a881243dd99ce7b4b3d18b5c6336610dea259"
+                  },
+                  {
+                      "path":  "expanded_comparison.py",
+                      "bytes":  20057,
+                      "sha256":  "659553383bc37a9fa996fcc90fa40b4a5750f7179bbf28722e5cf8afd507a65f"
+                  },
+                  {
+                      "path":  "expanded_results_audit.py",
+                      "bytes":  4829,
+                      "sha256":  "d429bf20ba7c150be24600b62430ea1aed6ccbbb2dc0d1ec883ce82634a1fe36"
+                  },
+                  {
+                      "path":  "expanded_training.ipynb",
+                      "bytes":  59748,
+                      "sha256":  "0279a96fc87f992efdf721f07c557c539c1803b023c382b1cb370bd4c7e403e4"
+                  },
+                  {
+                      "path":  "slice_fusion.py",
+                      "bytes":  20194,
+                      "sha256":  "3dca1bdc195c7a8e3a7915028d3792676d20e54b158d6344c9876dba64b99cf7"
+                  },
+                  {
+                      "path":  "fusion_research_audit.py",
+                      "bytes":  11775,
+                      "sha256":  "72de17709600f5c242685b48aa50980d97a449cd3c3316c4adc14e1ce0ab2233"
+                  },
+                  {
+                      "path":  "fusion_and_research.ipynb",
+                      "bytes":  41869,
+                      "sha256":  "704050fd0d729d924c976b01a02c9a37b51fde2e67b361e98142c0c4ae276ed5"
+                  },
+                  {
+                      "path":  "gradcam.py",
+                      "bytes":  10090,
+                      "sha256":  "855019a7a998dec61cd913315f0874bf4c02c7652253615b44cb1aa8129ad334"
+                  },
+                  {
+                      "path":  "gradcam.ipynb",
+                      "bytes":  18202,
+                      "sha256":  "1714fe7cea2d09744e04c2b6e7e4a46a365d9aa646fa927ccca38113dc6fb831"
+                  },
+                  {
+                      "path":  "missing_planes.py",
+                      "bytes":  10763,
+                      "sha256":  "69a4b5870906c12c48715c1ee1974d4b64bdceae834088d9edfaac7fee6cabe8"
+                  },
+                  {
+                      "path":  "missing_planes.ipynb",
+                      "bytes":  18654,
+                      "sha256":  "e2e4a5cf5592f9520e8a89f4f0675c5e60d0ebeef62154eb7f02e922191863f3"
+                  },
+                  {
+                      "path":  "efficiency.py",
+                      "bytes":  10749,
+                      "sha256":  "e475428ede734b905712d7a881c63344e39f12e153db8b91462fcc68c8078351"
+                  },
+                  {
+                      "path":  "efficiency.ipynb",
+                      "bytes":  18894,
+                      "sha256":  "c30224f91e42a6ef91d3e39f47f56f92a47195d68a5b3271989ed56a886f6f4b"
+                  },
+                  {
+                      "path":  "integrated_demo.py",
+                      "bytes":  16497,
+                      "sha256":  "ba198e63d0a3021a2213903cd8d277365840b817b6179a5515c60aeaa47611ef"
+                  },
+                  {
+                      "path":  "integrated_demo.ipynb",
+                      "bytes":  24397,
+                      "sha256":  "1d07c316ed89d36fba9b1635ec6276dcb124f3e76bba1b3d684bcac4dbb88fac"
+                  },
+                  {
+                      "path":  "demo_runner.py",
+                      "bytes":  6801,
+                      "sha256":  "7346a81679395f4d9a5cc2d753ef2223726067b5082e71b388ded30fb48c0678"
+                  },
+                  {
+                      "path":  "demo_template.html",
+                      "bytes":  7883,
+                      "sha256":  "fcd2b6a8dd08b1d25305b9589f89e94f3a4193b02f5a3165fd518ad9bc99fca1"
+                  },
+                  {
+                      "path":  "verify_outputs.py",
+                      "bytes":  3795,
+                      "sha256":  "5dc6e8acbbd1ca479adb6bebaf9e8b8bc8f88d9306d93d49ce77e264846357ef"
+                  },
+                  {
+                      "path":  "release_audit.py",
+                      "bytes":  7654,
+                      "sha256":  "915da6a9bf24c5748d623075b52e35a01c4b823f4ed47fccdb782ee68c1f3230"
+                  },
+                  {
+                      "path":  "test_report_labels.py",
+                      "bytes":  3952,
+                      "sha256":  "20591395a83a7aa84482cd50c6d0558b358e1aae2a204a50535310ef1188cf82"
+                  },
+                  {
+                      "path":  "test_expanded_dataset.py",
+                      "bytes":  3275,
+                      "sha256":  "3fc216c44adbe841f1ac82a7bd9788c1a698db1ac88a6b2311e45bc8948ccf2d"
+                  },
+                  {
+                      "path":  "test_expanded_comparison.py",
+                      "bytes":  1680,
+                      "sha256":  "938dd6237b4df984ea3136b77f70ee9eec25e172bf23f2b12e1baa247bcd61cd"
+                  },
+                  {
+                      "path":  "plane_fusion.py",
+                      "bytes":  35577,
+                      "sha256":  "cae4dd57303c16e1f9489255c89e34e24e81bc3d9c5e27fd86b5a215ffe2c645"
+                  },
+                  {
+                      "path":  "plane_fusion.ipynb",
+                      "bytes":  46126,
+                      "sha256":  "273de0fbc66f83ac1471be510e31364f3feb72bb5d069c20359ff79fd461f121"
+                  },
+                  {
+                      "path":  "test_plane_fusion.py",
+                      "bytes":  3739,
+                      "sha256":  "4cb015c1325797b56cc0f579cfcf62b5a9f1ca544202d0e91a5a76a37738ab3a"
+                  },
+                  {
+                      "path":  "plane_fusion_kaggle_setup.py",
+                      "bytes":  44471,
+                      "sha256":  "97de3533d4f89bfb566e86e04eeaa021ce6d74f5675874e3db784b159345a3f6"
+                  },
+                  {
+                      "path":  "mrnet_baseline.py",
+                      "bytes":  26672,
+                      "sha256":  "c94282e78a62e6e633a0eac46699b6bd673e7ce4b8731f08cbcfd8614a571c0d"
+                  },
+                  {
+                      "path":  "mrnet_baseline.ipynb",
+                      "bytes":  80284,
+                      "sha256":  "e066e3e2be9e0a92c43d5d5ce228414577eb28ab33e74d1b5cbcd10a596eca3d"
+                  },
+                  {
+                      "path":  "test_mrnet_baseline.py",
+                      "bytes":  3384,
+                      "sha256":  "0ffc4fa31876d46adb620b70a534e6daa9e15e9339189cb523935181cf7b6f76"
+                  },
+                  {
+                      "path":  "report/references.bib",
+                      "bytes":  4875,
+                      "sha256":  "cff6f6aeae743fc6c3bcf36b2ada74ba9abc526058545dc3e896b432dc395548"
+                  },
+                  {
+                      "path":  "report/FYP1-FinalReport.tex",
+                      "bytes":  72430,
+                      "sha256":  "c9ea7cee95af5ea97fdebd89772ac1bd610bac3d16ce6455e8c25f84c6f0036b"
+                  },
+                  {
+                      "path":  "report/diagrams.tex",
+                      "bytes":  14252,
+                      "sha256":  "e1c8d8793ec9548b5a771fb041666b920b22345639ef5bf59f6d5e201e433cd4"
+                  },
+                  {
+                      "path":  ".github/workflows/tests.yml",
+                      "bytes":  2368,
+                      "sha256":  "b8a68070331bf491f9ea53720cb55bf577f24ff05e3cfbe92dd153fa10d1c992"
+                  },
+                  {
+                      "path":  "requirements-ci.txt",
+                      "bytes":  122,
+                      "sha256":  "d6d4c96dfe4f50afd9bd08b44b94c8921323368818d325ce21c90d9158a8c8d0"
+                  }
+              ]
 }
