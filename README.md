@@ -10,16 +10,19 @@ Only 58 studies have expert labels. The 4,349 other studies supplied report-deri
 
 ## Which files to use
 
-- [m3_expanded_training.ipynb](./m3_expanded_training.ipynb): matched CNN and frozen pretrained ResNet18 training on expert plus gated weak labels; final class-wise results and paired uncertainty audit.
-- [m3_fusion_and_research.ipynb](./m3_fusion_and_research.ipynb): matched mean, max and gated-attention ablation; contextual comparison with MRNet, CoPAS, KAMRNet and gated MIL.
-- [m3_gradcam.ipynb](./m3_gradcam.ipynb): regenerate 36 target-specific attribution grids on three held-out cases, with image-path checkpoint checks.
-- [m3_missing_planes.ipynb](./m3_missing_planes.ipynb): evaluate seven plane-availability scenarios over 58 expert studies and three seeds.
-- [m3_efficiency.ipynb](./m3_efficiency.ipynb): matched CNN/ResNet18 inference latency, model size, parameter count and GPU allocator memory measurements.
-- [m3_integrated_demo.ipynb](./m3_integrated_demo.ipynb): replay the held-out pipeline and export the interactive three-case demonstration.
-- [m3_verify_outputs.py](./m3_verify_outputs.py): standalone output integrity checks. These checks are now included as the final cell of each post-training notebook.
-- [m3_release_audit.py](./m3_release_audit.py): verify and consolidate saved execution evidence without retraining.
-- [M3_REPORT_NOTES.md](./M3_REPORT_NOTES.md): results and interpretation for incorporation into the university report.
-- [M3_SUBMISSION_CHECKLIST.md](./M3_SUBMISSION_CHECKLIST.md): deliverables and remaining academic decisions.
+- [expanded_training.ipynb](./expanded_training.ipynb): matched CNN and frozen pretrained ResNet18 training on expert plus gated weak labels; final class-wise results and paired uncertainty audit.
+- [fusion_and_research.ipynb](./fusion_and_research.ipynb): matched mean, max and gated-attention ablation; contextual comparison with MRNet, CoPAS, KAMRNet and gated MIL.
+- [plane_fusion.ipynb](./plane_fusion.ipynb): completed and saved in Kaggle Version 18. Plane-level fusion ablation completing the slide-17 M3 plan (feature-level concat vs late fusion vs cross-plane attention), with all seven missing-plane masks per strategy. Source: [plane_fusion.py](./plane_fusion.py); local tests: `test_plane_fusion`.
+- [mrnet_baseline.ipynb](./mrnet_baseline.ipynb): **implemented and unit-tested; GPU run deferred to FYP-2.** MRNet-style baseline (per-plane fine-tuned AlexNet, max over slices, logistic plane combination) on the project's folds and schedules; closes the slide-17 M2 baseline item as an architectural re-implementation. Includes the setup cell. Source: [mrnet_baseline.py](./mrnet_baseline.py); local tests: `test_mrnet_baseline`.
+- [report/FYP1-FinalReport.tex](./report/FYP1-FinalReport.tex), [report/diagrams.tex](./report/diagrams.tex) and [report/references.bib](./report/references.bib): final report sources (XeLaTeX); built PDF [report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf](./report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf).
+- [gradcam.ipynb](./gradcam.ipynb): regenerate 36 target-specific attribution grids on three held-out cases, with image-path checkpoint checks.
+- [missing_planes.ipynb](./missing_planes.ipynb): evaluate seven plane-availability scenarios over 58 expert studies and three seeds.
+- [efficiency.ipynb](./efficiency.ipynb): matched CNN/ResNet18 inference latency, model size, parameter count and GPU allocator memory measurements.
+- [integrated_demo.ipynb](./integrated_demo.ipynb): replay the held-out pipeline and export the interactive three-case demonstration.
+- [verify_outputs.py](./verify_outputs.py): standalone output integrity checks. These checks are now included as the final cell of each post-training notebook.
+- [release_audit.py](./release_audit.py): verify and consolidate saved execution evidence without retraining.
+- [REPORT_NOTES.md](./REPORT_NOTES.md): results and interpretation for incorporation into the university report.
+- [SUBMISSION_CHECKLIST.md](./SUBMISSION_CHECKLIST.md): deliverables and remaining academic decisions.
 
 The unprefixed original pipeline scripts and the older downloaded Module 1 notebook are historical material and are excluded from this code archive. That downloaded notebook predates the later M3 extensions. Older extension narratives describe their stage at the time; use this guide and the latest saved outputs for current status. The earlier combined Grad-CAM/missing-plane notebook is superseded by the separate notebooks above.
 
@@ -34,8 +37,8 @@ Input mount paths can have several directory levels. The standalone post-trainin
 ## Fast verification and demonstration
 
 1. Open a fresh Kaggle notebook or append a portable extension to Module 1. Attach the inputs listed above. Do not use Run All on the long historical notebook just to display the demo.
-2. Run [m3_release_audit.py](./m3_release_audit.py) to consolidate saved evidence. This audit verifies records and hashes; it does not rerun every training experiment.
-3. For fresh inference on the three demonstration cases, run [m3_integrated_demo.ipynb](./m3_integrated_demo.ipynb). The generator loads each case's held-out fold checkpoint and checks all seven plane combinations against saved predictions. It also checks the 36 attribution scores.
+2. Run [release_audit.py](./release_audit.py) to consolidate saved evidence. This audit verifies records and hashes; it does not rerun every training experiment.
+3. For fresh inference on the three demonstration cases, run [integrated_demo.ipynb](./integrated_demo.ipynb). The generator loads each case's held-out fold checkpoint and checks all seven plane combinations against saved predictions. It also checks the 36 attribution scores.
 4. Test case and target selectors, plane removal, all-absent rejection, reset and score export. Full-plane heatmaps must be hidden when a plane is missing. The browser interface replays verified predictions; it does not execute PyTorch in JavaScript.
 5. Download `/kaggle/working/m3_integrated_demo/index.html` and open it in a browser for an offline presentation. The HTML embeds the three cases and all target maps; it is not a general DICOM-upload application.
 6. Save a new Kaggle Quick Save **with output files**, and verify its Successful status. Preserve the four completed post-training output folders.
@@ -55,9 +58,10 @@ Efficiency: a CUDA GPU is required. Both arms use FP32, evaluation/inference mod
 This requires the original competition MRI files and substantially more compute. The intended order is:
 
 1. Module 1 preparation: label audit, versioned 58-study expert cache, UID-aligned manifest and three-fold split.
-2. [m3_comparison_and_label_expansion.ipynb](./m3_comparison_and_label_expansion.ipynb): expert-only controlled comparison and local report-label extraction/gating. Read its prerequisites; this is historical Version 7–9 work, not the expanded final comparison.
-3. [m3_expanded_training.ipynb](./m3_expanded_training.ipynb): rebuild the temporary expanded image cache from the unchanged private manifests, then train paired CNN and frozen ResNet18 arms. Do not substitute unknown labels with zeros. Pixel-validated weak training pools were 4,028/3,908/4,050 by fold after decoding exclusions.
-4. [m3_fusion_and_research.ipynb](./m3_fusion_and_research.ipynb): run with the same temporary cache and definitions from expanded training, then execute its research/result audit.
+2. [comparison_and_label_expansion.ipynb](./comparison_and_label_expansion.ipynb): expert-only controlled comparison and local report-label extraction/gating. Read its prerequisites; this is historical Version 7–9 work, not the expanded final comparison.
+3. [expanded_training.ipynb](./expanded_training.ipynb): rebuild the temporary expanded image cache from the unchanged private manifests, then train paired CNN and frozen ResNet18 arms. Do not substitute unknown labels with zeros. Pixel-validated weak training pools were 4,028/3,908/4,050 by fold after decoding exclusions.
+4. [fusion_and_research.ipynb](./fusion_and_research.ipynb): run with the same temporary cache and definitions from expanded training, then execute its research/result audit.
+4b. [plane_fusion.ipynb](./plane_fusion.ipynb) (completed in Version 18): in a fresh GPU session, first run [plane_fusion_kaggle_setup.py](./plane_fusion_kaggle_setup.py) to restore the private Version 11 artifacts and rebuild the temporary features; otherwise run in the same session (it needs `/tmp/m3_expanded_cache/pretrained_features.npy` once, then saves `m3_plane_fusion/plane_features_PRIVATE.npz` for later sessions). It reuses the exact Version 10 features, sample schedules and initial heads, so its concat arm should reproduce the Version 10 frozen ResNet18 predictions exactly. The Version 11 slice-fusion mean model re-encoded slice features separately (agreement < 5e-5) and is expected to differ slightly.
 5. Run the post-training notebooks and their output checks in the order Grad-CAM, missing planes, efficiency, integrated demo. A fresh runtime must restore prior output receipts and folders as required by each stage.
 
 The paired training protocol uses three seeds (42, 43, 44), three held-out expert folds, four fixed epochs, batch size four with two expert and two weak samples drawn with replacement, AdamW learning rate 0.001 and weight decay 0.0001, masked label loss, source weights 1.0 and 0.25, and a preselected final epoch. Class weighting and weak-label gate decisions use training experts only. All 58 expert studies are excluded from the weak pool. Training/checkpoint metadata preserve frame, protocol and sample-schedule hashes. Frozen ResNet18 trains only its head; the compact CNN trains end to end.
@@ -71,7 +75,7 @@ The verified efficiency run used Tesla T4, Python 3.13.15, PyTorch 2.11.0+cu128,
 Focused local tests cover label masking/gating, cohort construction and deterministic expert/weak sampling:
 
 ```text
-python -m unittest test_m3_report_labels test_m3_expanded_dataset test_m3_expanded_comparison
+python -m unittest test_report_labels test_expanded_dataset test_expanded_comparison test_plane_fusion test_mrnet_baseline
 ```
 
 They do not replace GPU model, image decoding, checkpoint replay or browser checks. This cleaned share folder omits the local virtual environment, generated caches, temporary build files, duplicate submission folder and downloaded MRI cache. MRI data and trained checkpoints remain in the private Kaggle inputs/outputs described above. Group members need access to those private inputs to execute the experiments.

@@ -1,0 +1,1275 @@
+% FYP-1 Final Report, F26-187 (KneeMRI-AI). Format follows the BS FYP Handbook 2026:
+% Times New Roman 11 pt text; Arial headings 16/14/13; margins T 1.5", B 1", L 2", R 1";
+% 1.5 line spacing; 6 pt paragraph spacing; roman preface numbering; page numbers top
+% right; odd-page header = report title, even-page header = chapter title.
+% Build: tectonic FYP1-FinalReport.tex  (needs Times New Roman and Arial .ttf files in
+% ./fonts: copy times*.ttf and arial*.ttf from C:\Windows\Fonts; they are not shipped).
+\documentclass[11pt,a4paper,openany]{report}
+
+\usepackage{fontspec}
+\setmainfont{times.ttf}[Path=fonts/, BoldFont=timesbd.ttf, ItalicFont=timesi.ttf, BoldItalicFont=timesbi.ttf]
+\setsansfont{arial.ttf}[Path=fonts/, BoldFont=arialbd.ttf, ItalicFont=ariali.ttf, BoldItalicFont=arialbi.ttf]
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,top=1.5in,bottom=1in,left=2in,right=1in,headheight=16pt,headsep=0.3in]{geometry}
+\usepackage{setspace}\onehalfspacing
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,xcolor,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=3pt}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\reporttitle}{Deep Learning System for Difficult Secondary Knee MRI Abnormality Detection}
+\newcommand{\shorttitle}{Difficult Secondary Knee MRI Abnormality Detection}
+\providecommand{\pending}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+% Headings: Heading 1 Arial 16 bold; Heading 2 Arial 14 bold; Heading 3 Arial 13 bold italic.
+\titleformat{\chapter}[display]{\sffamily\fontsize{16}{20}\selectfont\bfseries}{\chaptertitlename\ \thechapter}{4pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\sffamily\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\fontsize{13}{16}\selectfont\bfseries\itshape}{\thesubsection}{0.6em}{}
+\setcounter{tocdepth}{1}
+
+% Header: odd pages report title, even pages chapter title; page number top right.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\itshape\ifodd\value{page}\shorttitle\else\leftmark\fi}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}} % chapter first pages
+\newcommand{\frontpage}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
+
+\input{diagrams}
+\newcommand{\fig}[4][\linewidth]{\begin{figure}[htbp]\centering\includegraphics[width=#1]{#2}\caption{#3}\label{#4}\end{figure}}
+
+\begin{document}
+
+% ============================== Title page ==================================
+\begin{titlepage}
+\centering
+\vspace*{0.3in}
+{\fontsize{26}{31}\selectfont\bfseries Deep Learning System for Difficult Secondary Knee MRI Abnormality Detection\par}
+\vspace{0.35in}
+{\fontsize{20}{24}\selectfont\bfseries FYP-1 Final Report\par}
+\vspace{0.15in}
+{\large Project ID: F26-187 (KneeMRI-AI)\par}
+\vfill
+{\large\bfseries FYP Team\par}
+\vspace{6pt}
+{\large Awais Basheer \quad 23I-0506\\ Gri Raj \quad 23I-0601\\ Sardar Muneeb ur Rehman \quad 23I-6076\par}
+\vspace{0.4in}
+{\large\bfseries Supervised by\par}
+\vspace{6pt}
+{\large Dr.\ Labiba Fahad\par}
+\vfill
+{\large FAST School of Computing\\National University of Computer and Emerging Sciences\\Islamabad, Pakistan\par}
+\vspace{0.2in}
+{\large December 2026\par}
+\end{titlepage}
+\thispagestyle{empty}\mbox{}\newpage % blank page after the title page
+
+\pagenumbering{roman}\setcounter{page}{1}
+
+% ============================== Front matter ================================
+\frontpage{Students' Submission}
+This report is submitted as the FYP-1 Final Report for the project \emph{\reporttitle}
+(F26-187), in partial fulfilment of the requirements of the degree of Bachelor of Science,
+FAST School of Computing, National University of Computer and Emerging Sciences, Islamabad.
+
+\vspace{0.4in}
+\begin{tabular}{@{}p{6.2cm}p{4.0cm}p{2.6cm}@{}}
+\toprule
+Student & Signature & Date \\
+\midrule
+Awais Basheer (23I-0506) & & \\[0.7cm]
+Gri Raj (23I-0601) & & \\[0.7cm]
+Sardar Muneeb ur Rehman (23I-6076) & & \\[0.7cm]
+\bottomrule
+\end{tabular}
+
+\frontpage{Anti-Plagiarism Declaration}
+This is to declare that the above FYP report produced under the title \emph{\reporttitle}
+is the sole contribution of the authors and no part hereof has been reproduced on an as-is
+basis (cut and paste) which can be considered as plagiarism. All referenced parts have been
+used to argue the idea and have been cited properly. We will be responsible and liable for
+any consequence if a violation of this declaration is determined. External tools, APIs,
+pretrained models and generative AI assistance are disclosed in Appendix~\ref{app:form13}.
+
+\vspace{0.3in}
+Date: \rule{4cm}{0.4pt}
+
+\begin{tabular}{@{}p{6.2cm}p{6.6cm}@{}}
+Student 1: Awais Basheer & Signature: \rule{4.5cm}{0.4pt} \\[0.6cm]
+Student 2: Gri Raj & Signature: \rule{4.5cm}{0.4pt} \\[0.6cm]
+Student 3: Sardar Muneeb ur Rehman & Signature: \rule{4.5cm}{0.4pt} \\[0.6cm]
+Supervisor: Dr.\ Labiba Fahad & Signature: \rule{4.5cm}{0.4pt} \\
+\end{tabular}
+
+\frontpage{Authors' Declaration}
+We declare that the work presented in this report is our own and has not been submitted or
+presented previously to any other institution or organization. Every number reported for
+the implemented system comes from saved, verified Kaggle notebook outputs. Contributions of
+each member are recorded in the project repository and in Section~\ref{sec:contrib}.
+
+\frontpage{Abstract}
+Secondary knee MRI abnormalities are uncommon, subtle and often visible in only one imaging
+plane. This project builds a multi-plane deep learning research prototype on the RSNA Knee
+Abnormality Detection dataset, which has 4,407 studies but only 58 with complete expert
+labels. We extracted gated weak labels from radiology reports for the remaining studies,
+compared a compact CNN with a frozen ImageNet ResNet18, and evaluated slice-level and
+plane-level fusion, Grad-CAM attribution, missing-plane behaviour and GPU efficiency under
+one controlled protocol. The selected design (frozen ResNet18, mean slice pooling,
+plane concatenation) reached a macro AUROC of 0.568. No alternative fusion was reliably
+better, and all results remain exploratory and non-clinical.
+
+\frontpage{Acknowledgments}
+We thank our supervisor, Dr.\ Labiba Fahad, for her guidance throughout FYP-1, and the
+proposal-defense panel for feedback that shaped the project's direction. We also
+acknowledge the Radiological Society of North America and the contributing sites for
+making the competition data available for research.
+
+\frontpage{Executive Summary}
+\textbf{Problem.} Most knee MRI AI systems focus on common findings such as ACL and meniscal
+tears. Secondary findings are rarer, smaller and often depend on a particular plane, while
+the strongest multi-plane models (CoPAS, KAMRNet) rely on heavy 3D processing. The project
+asks whether a practical 2D multi-plane design can use the three MRI planes effectively at
+much lower computational cost.
+
+\textbf{Data and scope.} The RSNA Knee Abnormality Detection dataset~\cite{rsna2026} provides
+4,407 training studies and 12 target labels, but only 58 studies carry complete expert labels.
+Four of the proposal's secondary targets (PCL, LCL, infrapatellar fat pad and plica) have no
+label in the dataset; this scope gap is documented and discussed with the supervisor.
+
+\textbf{Iteration 1 (to the mid evaluation).} A reproducible Kaggle pipeline maps DICOM series to
+planes, samples eight slices per plane and trains single-plane and fused compact CNNs with
+three-fold cross-validation. All scores were close to chance (macro AUROC about 0.50).
+
+\textbf{Iteration 2 (to the final evaluation).}
+\begin{itemize}
+  \item Weak labels for 4,349 unlabelled studies were extracted with a local language model and
+        accepted per target only when a Wilson precision bound on training experts allowed it.
+  \item Under one matched protocol, a frozen ImageNet ResNet18 reached macro AUROC 0.568 against
+        0.501 for the compact CNN (seed-42 difference $+0.059$, 95\% interval $[-0.026, 0.136]$).
+  \item Slice-level fusion (mean, max, gated attention) and plane-level fusion (feature
+        concatenation, late fusion, cross-plane attention) were compared; none beat the
+        simplest design reliably, so frozen ResNet18 with mean pooling and concatenation was
+        selected.
+  \item Work planned for later modules was completed early: Grad-CAM for 12 targets,
+        missing-plane evaluation, GPU efficiency measurement (22.96~ms per study) and an
+        interactive three-case demonstration driven by verified model inference.
+  \item Twenty-five unit tests and checkpoint replay checks pass; a GitHub Actions workflow
+        runs the tests on every push.
+\end{itemize}
+
+\textbf{Status and next steps.} Modules M1 to M3 are complete. The MRNet-style baseline is
+implemented and unit-tested; its GPU run is scheduled for FYP-2. Results remain exploratory
+because only 58 expert studies are available for evaluation. FYP-2 will add the MRNet-style
+baseline, class-imbalance methods, threshold-based metrics and an inference interface for new
+studies (Chapter~\ref{ch:conclusion}).
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\frontpage{List of Abbreviations}
+\begin{tabular}{@{}lp{10.5cm}@{}}
+ACL / PCL & Anterior / posterior cruciate ligament \\
+MCL / LCL & Medial / lateral collateral ligament \\
+AP & Average precision \\
+AUROC & Area under the receiver operating characteristic curve \\
+BCE & Binary cross-entropy \\
+CCP & Complex computing problem \\
+CI & Continuous integration (automated testing) \\
+CNN & Convolutional neural network \\
+DICOM & Digital Imaging and Communications in Medicine \\
+FR / NFR & Functional / non-functional requirement \\
+Grad-CAM & Gradient-weighted class activation mapping \\
+MIL & Multiple-instance learning \\
+OA / PF OA & Osteoarthritis / patellofemoral osteoarthritis \\
+OOF & Out-of-fold (prediction from the model that did not train on the study) \\
+PHI & Protected health information \\
+RSNA & Radiological Society of North America \\
+SD & Standard deviation \\
+UC & Use case \\
+\end{tabular}
+
+\cleardoublepage
+\pagenumbering{arabic}\setcounter{page}{1}
+
+% ================================ Chapter 1 =================================
+\chapter{Introduction}\label{ch:intro}
+
+Knee MRI studies consist of several sequences acquired in three anatomical planes
+(sagittal, coronal and axial), each containing dozens of slices. Radiologists review all of
+them to identify abnormalities that differ widely in frequency, size, location and the plane
+in which they are best seen. Deep learning systems for knee MRI have mostly targeted common
+findings such as anterior cruciate ligament (ACL) and meniscal tears~\cite{bien2018}. Less
+frequent \emph{secondary} findings (for example collateral-ligament injury, effusion,
+synovitis, Baker's cyst, contusion or fracture) are harder to learn because positive examples
+are scarce and the evidence may be visible in only one plane.
+
+Recent systems show that combining planes and sequences helps~\cite{qiu2024,xie2025}, but they
+rely on 3D feature extraction and attention, which is computationally demanding. This project
+investigates the middle ground: a 2D, multi-plane, multi-label system that uses information
+from all three planes while remaining practical to train and run.
+
+The system is a research prototype. It is developed and evaluated on the RSNA Knee
+Abnormality Detection dataset~\cite{rsna2026} in Kaggle notebooks, and it is not a clinically
+validated diagnostic tool.
+
+\textbf{Organisation of this report.} Chapter~\ref{ch:research} reviews existing work and
+related FYPs. Chapter~\ref{ch:vision} states the project vision, scope and constraints.
+Chapter~\ref{ch:srs} gives the software requirements and their traceability.
+Chapter~\ref{ch:plan} presents the iteration plan, feedback actions and team contributions.
+Chapters~\ref{ch:it1} and~\ref{ch:it2} document the two iterations, including design artefacts,
+results and testing. Chapter~\ref{ch:impl} details the algorithms, Chapter~\ref{ch:manual} is the
+user manual, and Chapter~\ref{ch:conclusion} concludes with the FYP-2 evaluation plan.
+
+% ================================ Chapter 2 =================================
+\chapter{Research on Existing Ideas and Products}\label{ch:research}
+
+\section{Research Method}
+The design basis was built from the systems named in the proposal (MRNet, CoPAS, KAMRNet),
+recent multi-plane work, the RSNA competition materials, and the panel's feedback. Work then
+proceeded empirically: inspect the data, verify label semantics and DICOM layout, establish a
+baseline, and change one component at a time under a fixed evaluation protocol. This is a
+focused technical review, not a systematic literature review.
+
+\section{Existing Solutions}
+\textbf{MRNet}~\cite{bien2018} uses one 2D CNN (AlexNet) per plane, max-pools slice features
+and combines the three planes' probabilities with logistic regression. It is lightweight and
+practical, but covers only abnormal, ACL and meniscal-tear tasks.
+
+\textbf{MPFuseNet}~\cite{belton2021} adds spatial attention to multi-plane 2D fusion for knee
+injury detection and validates its localisation ability. \textbf{Astuto et
+al.}~\cite{astuto2021} detect and grade several knee abnormalities with multi-plane CNNs.
+
+\textbf{CoPAS}~\cite{qiu2024} learns co-plane attention across MRI sequences with 3D feature
+extraction for twelve abnormality types, motivating explicit interaction between planes at a
+higher computational cost.
+
+\textbf{KAMRNet}~\cite{xie2025} is a multi-task system for nine knee abnormalities, including
+difficult secondary findings, built on localization and 3D feature extraction. It is the closest
+reference to this project's targets, but its data, labels and training scale differ.
+
+\textbf{RSNA Knee Abnormality Detection}~\cite{rsna2026} provides multi-plane MRI, radiology
+reports and twelve target labels from multiple sites. Only 58 of its 4,407 training studies
+have all twelve expert labels.
+
+\section{Comparison of Existing Solutions}
+Table~\ref{tab:existing} compares the closest published systems with this project.
+\begin{table}[H]\centering\small
+\caption{Comparison of existing solutions with this project}\label{tab:existing}
+\begin{tabular}{@{}p{2.0cm}p{3.6cm}p{2.6cm}p{4.2cm}@{}}
+\toprule
+System & Input and method & Targets & Strength and limitation \\
+\midrule
+MRNet & 2D AlexNet per plane, max over slices, logistic plane combination & Abnormal, ACL, meniscus & Lightweight; limited targets and simple fusion \\
+MPFuseNet & 2D multi-plane CNN with spatial attention & ACL, meniscus, abnormal & Attention and localisation; few targets \\
+CoPAS & 3D CNN, co-plane and cross-sequence attention & 12 abnormalities & Strong plane interaction; heavy compute \\
+KAMRNet & Localization + 3D features, multi-task & 9 abnormalities & Closest targets; complex pipeline \\
+This project & Frozen 2D ResNet18 per slice, slice pooling, plane fusion, weak labels & 12 RSNA targets & Light and reproducible; small expert cohort \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Final Year Projects}
+The proposal-defense panel noted that the work resembles knee-MRI work by Sir Mohsin and asked
+for a comparison with FYP F26-177-KneeWS, while advising that comparing two different datasets
+is not the right direction. In response, all model comparisons in this project now use one
+dataset under one protocol (Chapter~\ref{ch:it2}).
+
+To address the similarity concern, the key ideas of published knee-MRI systems were
+re-implemented and compared with this project's design \emph{on the same Kaggle RSNA dataset},
+with the same folds, seeds, training batches and loss (Table~\ref{tab:sameData}). Max pooling and
+late fusion follow MRNet~\cite{bien2018}, gated attention pooling follows attention-based
+multiple-instance learning~\cite{ilse2018}, and cross-plane attention follows CoPAS~\cite{qiu2024}.
+These are re-implementations of the ideas inside one shared pipeline, not reproductions of the
+complete published systems. The source material of FYP F26-177-KneeWS had not been received at
+the time of writing, so a direct comparison with that project remains open (action A2).
+
+\begin{table}[H]\centering\small
+\caption{Published ideas and this project's design on the same dataset (macro AUROC, 58 expert
+studies, mean of three seeds)}\label{tab:sameData}
+\begin{tabular}{@{}llll@{}}\toprule
+Stage & Method & Source & Macro AUROC \\\midrule
+Slice pooling & Mean pooling & This project & \textbf{0.567} \\
+ & Gated attention pooling & Attention MIL~\cite{ilse2018} & 0.548 \\
+ & Max pooling & MRNet~\cite{bien2018} & 0.523 \\\midrule
+Plane fusion & Feature concatenation & This project & \textbf{0.568} \\
+ & Late fusion & MRNet~\cite{bien2018} & 0.579 \\
+ & Cross-plane attention & CoPAS~\cite{qiu2024} & 0.556 \\\bottomrule
+\end{tabular}
+
+\smallskip\footnotesize No paired difference from this project's design was statistically reliable
+(late $-$ concat: $-0.001$, 95\% interval [$-0.046$, 0.043]; Section~\ref{sec:fusion}).
+\end{table}
+
+\section{Limitations and Gaps}
+Existing systems either use heavy 3D processing (CoPAS, KAMRNet) or cover few targets with
+simple fusion (MRNet). No public study compares slice- and plane-level fusion strategies for
+secondary findings under a controlled protocol with uncertainty, and none addresses the RSNA
+setting in which most studies have reports but no expert labels.
+
+\section{Complex Computing Problem}
+The problem meets several Seoul Accord characteristics. Requirements conflict (accuracy on
+rare findings versus computational cost). There is no obvious solution: series selection,
+slice sampling, label handling, backbone and fusion all interact. It requires depth of
+knowledge in both MRI anatomy and deep learning, involves unfamiliar issues (incomplete and
+noisy labels, plane availability, tiny expert cohort), has significant consequences if
+misused clinically, and has interdependent components where a change in one stage alters
+every downstream result.
+
+\section{Research Findings that Shaped the Design}
+\begin{itemize}
+  \item Keyword rules for report labels were unreliable (Iteration~1), so Iteration~2 used a
+        language model with statistically gated acceptance.
+  \item With only 58 expert studies, a frozen pretrained encoder with a small trainable head is
+        more appropriate than training a large network end to end.
+  \item Because published systems use different data and labels, their reported scores are not
+        comparable with ours; ideas from them (max pooling, late fusion, attention) are instead
+        re-implemented and compared on the same data.
+\end{itemize}
+
+% ================================ Chapter 3 =================================
+\chapter{Project Vision}\label{ch:vision}
+
+\section{Problem Statement}
+A single-view or single-slice model can miss findings that are visible in only one plane,
+while full 3D models need far more computation and data. The problem is to predict multiple
+knee abnormalities from all three MRI planes with a practical 2D architecture, when expert
+labels are scarce and many proposal targets are rare.
+
+\section{Business Opportunity}
+Musculoskeletal MRI volumes keep growing and reporting is time-consuming. A lightweight
+multi-plane model that flags possible secondary findings could, after proper validation,
+support second-reading or worklist prioritisation in radiology departments that cannot run
+heavy 3D models. The project does not claim commercial or clinical readiness; its
+contribution is a reproducible evaluation of which practical design choices actually help.
+
+\section{Objectives}
+\begin{itemize}
+  \item Build a reproducible pipeline from RSNA DICOM series to multi-plane model inputs.
+  \item Enlarge training supervision without contaminating the expert evaluation cohort.
+  \item Compare backbones and fusion strategies under one controlled, uncertainty-aware protocol.
+  \item Provide explainability (Grad-CAM), missing-plane robustness and efficiency measurements.
+  \item Deliver a demonstrable prototype with verified, reproducible outputs and tests.
+\end{itemize}
+
+\section{Project Scope}
+\textbf{In scope:} RSNA competition data; the 12 RSNA target labels; three planes with eight
+sampled slices each; weak labels from reports; 2D backbones; slice- and plane-level fusion;
+evaluation on the 58 expert studies; explainability, robustness and efficiency analysis; an
+offline demonstration.
+
+\textbf{Out of scope:} clinical deployment or diagnosis; patient-level validation; external
+datasets (acquisition is currently paused); targets without labels in the dataset.
+Table~\ref{tab:scope} maps the proposal's targets to the available labels.
+
+\begin{table}[htbp]\centering\small
+\caption{Proposal targets versus available RSNA labels}\label{tab:scope}
+\begin{tabular}{@{}p{4.2cm}p{2.3cm}p{5.6cm}@{}}
+\toprule
+Proposal finding & RSNA label & Status \\
+\midrule
+MCL injury & MCL & Supported \\
+Baker's cyst & Baker's & Supported; does not cover other cyst types \\
+Effusion, contusion, fracture & same names & Supported \\
+Synovitis & Synovitis & Supported; not a synovial-plica label \\
+ACL, menisci, medial/lateral/PF OA & same names & Supported (additional RSNA targets) \\
+PCL injury & -- & Unsupported (ACL is a different ligament) \\
+LCL injury & -- & Unsupported (MCL is a different ligament) \\
+Infrapatellar fat-pad injury & -- & Unsupported \\
+Synovial plica & -- & Unsupported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Constraints}
+\begin{itemize}
+  \item Only 58 studies have expert labels for all twelve targets; the rest have none.
+  \item Kaggle sessions are time-limited and their working storage is cleared between sessions.
+  \item Competition data may not be redistributed; DICOMs and reports stay inside Kaggle.
+  \item Patient identities are unavailable, so folds are study-disjoint, not patient-disjoint.
+\end{itemize}
+
+\section{Stakeholders Description}
+\subsection{Stakeholders Summary}
+\begin{table}[H]\centering\small
+\caption{Stakeholders}\label{tab:stakeholders}
+\begin{tabular}{@{}p{3.4cm}p{9.0cm}@{}}
+\toprule
+Stakeholder & Role \\
+\midrule
+Project team & Design, implement, test and document the prototype \\
+Supervisor & Approves scope, datasets and evaluation criteria \\
+Evaluation panel & Assesses progress, design reasoning and individual contribution \\
+Radiologists (future) & Potential reviewers of outputs; no clinical role at present \\
+Data providers (RSNA, sites) & Own the data and its terms of use \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key High-Level Goals and Problems of Stakeholders}
+The supervisor and panel need defensible, reproducible evidence rather than optimistic claims.
+Future clinical users would need calibrated, validated outputs and explanations, which this
+prototype does not yet provide. Data providers require that images, reports and identifiers
+are never redistributed.
+
+\section{DEI and Ethical/Legal Statements}
+The RSNA data are de-identified and come from multiple sites, which reduces single-site bias,
+but the 58-study expert cohort cannot represent all populations or rare presentations. No
+primary patient data are collected and no PHI is accessed. Data use follows the competition's
+terms; DICOMs, reports and identifiers are excluded from the repository and the report. The
+system's outputs are uncalibrated research scores, and the demonstration states that it is not
+a diagnostic tool. Prior work is credited by name, and external tools and AI assistance are
+disclosed (Appendix~\ref{app:form13}).
+
+% ================================ Chapter 4 =================================
+\chapter{Software Requirement Specifications}\label{ch:srs}
+
+\section{List of Features}
+\begin{enumerate}
+  \item Multi-plane MRI processing (series mapping, plane selection, slice sampling).
+  \item Weak-label extraction and gating from radiology reports.
+  \item Masked multi-label training with expert and weak supervision.
+  \item Backbone comparison (compact CNN, frozen ResNet18).
+  \item Slice-level and plane-level fusion (mean, max, gated attention; concat, late, cross-plane attention).
+  \item Explainability (Grad-CAM for all 12 targets).
+  \item Missing-plane robustness evaluation.
+  \item Efficiency measurement (latency, memory, parameters).
+  \item Interactive demonstration of held-out cases.
+  \item Reproducibility: checkpoint replay, output hashing and automated tests.
+\end{enumerate}
+
+\section{Use Cases}
+Figure~\ref{fig:usecase} shows the updated use cases. The primary actor is the researcher, who
+prepares data, trains and evaluates models. The reviewer (supervisor or panel) explores the
+demonstration, and the GitHub CI service runs the tests on each push.
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\DiagUseCase}
+\caption{Use case diagram (updated for Iteration 2)}\label{fig:usecase}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Detailed use cases}\label{tab:usecases}
+\begin{tabular}{@{}p{2.3cm}p{5.6cm}p{4.6cm}@{}}
+\toprule
+Use case & Main flow & Failure handling \\
+\midrule
+UC-01 Prepare input & Attach data, map series to planes, sample and cache slices & Missing plane or unreadable series is reported \\
+UC-02 Weak labels & Extract report statuses, fit fold gates on training experts, apply & Uncertain findings stay unknown \\
+UC-03 Train/compare & Train with saved schedules over 3 seeds and 3 folds & Hash mismatch stops resumption \\
+UC-04 Scores & Load verified checkpoint, output 12 scores & Unsupported targets not produced \\
+UC-05 Explain & Grad-CAM over 24 slices per target & Hidden when a plane is removed \\
+UC-06 Missing planes & Zero a plane's pooled feature, re-score & All-absent input rejected \\
+UC-07 Verify & Replay checkpoints and compare hashes & Mismatch fails the verification cell \\
+UC-08 Demo & Select case, target and planes in the browser & Shows warning for missing planes \\
+UC-09 CI & Run syntax checks, unit tests, hash checks on push & Failing test marks the commit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Functional Requirements}
+\begin{longtable}{@{}p{1.3cm}p{6.6cm}p{4.6cm}@{}}
+\caption{Functional requirements and status}\label{tab:fr}\\
+\toprule
+ID & Requirement & Status \\
+\midrule
+\endfirsthead
+\toprule
+ID & Requirement & Status \\
+\midrule
+\endhead
+FR-01 & Map study/series metadata to DICOM folders and planes & Done (336/336 series) \\
+FR-02 & Read DICOMs and report unreadable or missing series & Done (decoding exclusions logged) \\
+FR-03 & Preprocess the three planes separately (8 slices, 224 px) & Done \\
+FR-04 & Keep identifiers and report text out of outputs & Done (private files marked, excluded) \\
+FR-05 & Produce a reproducible cache with verified label association & Done (hash-checked) \\
+FR-06 & Output scores for the 12 RSNA targets & Done \\
+FR-07 & Never treat missing labels as negative & Done (masked loss, unit-tested) \\
+FR-08 & Compare plane and fusion configurations on common folds & Done (Iterations 1 and 2) \\
+FR-09 & Provide Grad-CAM visualisation & Done (36 maps) \\
+FR-10 & Evaluate robustness to missing planes & Done (7 plane combinations) \\
+FR-11 & Extract and gate weak labels from reports & Done \\
+FR-12 & Compare backbones under a matched protocol & Done \\
+FR-13 & Measure latency, memory and parameters & Done (Tesla T4) \\
+FR-14 & Demonstrate held-out cases interactively & Done (offline page) \\
+FR-15 & Compare against an MRNet-style baseline & Implemented and unit-tested; GPU run in FYP-2 \\
+FR-16 & Handle class imbalance beyond class weighting & Planned (FYP-2) \\
+FR-17 & Score a new, unseen study through an upload interface & Planned (FYP-2) \\
+\bottomrule
+\end{longtable}
+
+\section{Non-Functional Requirements}
+\textbf{Reliability and reproducibility.} Every experiment records seeds, folds, protocol and
+schedule hashes; checkpoints must reproduce saved predictions (achieved: maximum difference
+$3\times10^{-8}$ for the plane-fusion control). \textbf{Performance.} Inference for one
+preprocessed study must fit a single T4 GPU (achieved: 22.96~ms median, 178~MiB peak
+allocated). \textbf{Usability.} Notebooks separate setup, training, evaluation and
+verification; the demo needs only a browser. \textbf{Security and privacy.} No DICOMs,
+reports, identifiers, caches or credentials in the repository; Kaggle secrets are never
+printed. \textbf{Maintainability.} Core logic lives in importable modules with unit tests run
+by CI on every push.
+
+\section{Acceptance Criteria}
+\begin{itemize}
+  \item All 58 expert studies map to three planes; cache shape $(58,3,8,224,224)$, uint8, finite.
+  \item Folds are study-disjoint and each expert study is held out exactly once.
+  \item No expert study enters any weak training pool; weak-label gates use training experts only.
+  \item Compared models share inputs, folds, schedules and loss; differences reported with intervals.
+  \item Every saved checkpoint reproduces its held-out predictions through the full image path.
+  \item No clinical-utility claim without independent validation.
+\end{itemize}
+
+\section{Requirements Traceability}
+\begin{table}[htbp]\centering\small
+\caption{Requirements traceability}\label{tab:trace}
+\begin{tabular}{@{}p{1.9cm}p{4.4cm}p{3.4cm}p{2.6cm}@{}}
+\toprule
+Requirement & Design / module & Verification & Evidence \\
+\midrule
+FR-01--03 & Series mapper, slice cache (\texttt{module1}) & T-03, T-04, T-05 & Section~\ref{sec:it1-tests} \\
+FR-05, FR-07 & Masked loss, cohort builder & T-11, T-13, unit tests & Table~\ref{tab:tests2} \\
+FR-08, FR-12 & Matched comparison (\texttt{expanded\_comparison}) & T-15, T-16 & Table~\ref{tab:backbone} \\
+FR-09 & Grad-CAM (\texttt{gradcam}) & T-19 & Figure~\ref{fig:gradcam} \\
+FR-10 & Missing planes (\texttt{missing\_planes}) & T-20 & Table~\ref{tab:planemissing} \\
+FR-11 & Report labels (\texttt{report\_labels}) & T-12, unit tests & Section~\ref{sec:weak} \\
+FR-13 & Efficiency (\texttt{efficiency}) & T-21 & Table~\ref{tab:eff} \\
+FR-14 & Integrated demo (\texttt{integrated\_demo}) & T-22 & Figure~\ref{fig:demo} \\
+FR-15 & \texttt{mrnet\_baseline} & T-23 & Section~\ref{sec:mrnet} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ================================ Chapter 5 =================================
+\chapter{Iteration Plan}\label{ch:plan}
+
+\section{Six-Module Plan}
+The proposal divided the project into six modules over two semesters
+(Table~\ref{tab:progress}). FYP-1 covers M1 to M3; M4 to M6 continue in FYP-2.
+
+\begin{table}[htbp]\centering\small
+\caption{Progress against the six-module plan}\label{tab:progress}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{5.8cm}@{}}
+\toprule
+Module & Status & Evidence \\
+\midrule
+M1 Literature review and problem formulation & Complete & Chapter~\ref{ch:research}; scope audit (Table~\ref{tab:scope}) \\
+M2 Data pipeline and baseline reproduction & Complete, except the MRNet-style GPU run & Pipeline, compact CNN baseline, weak labels; MRNet-style baseline implemented and tested, run scheduled for FYP-2 \\
+M3 Fusion architecture development & Complete & Slice- and plane-level fusion ablations (Section~\ref{sec:fusion}) \\
+M4 Multi-label training and class imbalance & Started & Masked 12-label training and class weights; further methods in FYP-2 \\
+M5 Explainability and evaluation & Largely complete (early) & Grad-CAM, efficiency, class-wise metrics \\
+M6 Integration, robustness, final report & Partly complete (early) & Missing-plane tests, demonstration, CI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Iterations}
+\textbf{Iteration 1 (proposal to mid evaluation):} data audit, DICOM mapping, multi-slice cache,
+compact CNN with single-plane and fused variants, three-fold evaluation (Chapter~\ref{ch:it1}).
+
+\textbf{Iteration 2 (mid to final evaluation):} weak labels, matched backbone comparison,
+slice- and plane-level fusion, explainability, robustness, efficiency, demonstration, tests
+and CI (Chapter~\ref{ch:it2}).
+
+\textbf{FYP-2 iterations:} MRNet-style baseline run, class-imbalance methods, threshold-based
+metrics, inference interface for new studies, final integration and evaluation
+(Chapter~\ref{ch:conclusion}).
+
+\section{Feedback Received and Actions Taken}
+\textbf{Proposal defense} (decision: approved with major modifications, no re-defense). The
+panel asked the team to align the project direction because it resembles Sir Mohsin's work;
+to compare with FYP F26-177-KneeWS; not to compare two datasets; to use a better dataset; and
+to justify the work for three members over one year.
+
+\textbf{Mid evaluation.} The supervisor was satisfied with progress; no corrective action was
+raised.
+
+\begin{table}[htbp]\centering\small
+\caption{Summary of actions on feedback (full register in Appendix~\ref{app:form10})}\label{tab:actions}
+\begin{tabular}{@{}p{0.6cm}p{5.0cm}p{1.4cm}p{5.4cm}@{}}
+\toprule
+ID & Feedback & Status & Action and evidence \\
+\midrule
+A1 & Align direction; similarity with Sir Mohsin's work & Done & Published ideas (MRNet, CoPAS, attention MIL) compared with our design on the same dataset (Table~\ref{tab:sameData}) \\
+A2 & Compare with F26-177-KneeWS; do not compare two datasets & Partly & One dataset and protocol for all comparisons; project comparison awaits material \\
+A3 & A better dataset will give better results & Done & RSNA dataset (4,407 studies) with weak labels for 4,349 unlabelled studies \\
+A4 & Justify work for three members over one year & Done & Member-owned modules, six-module plan, per-member commits \\
+A5 & Mid evaluation: supervisor satisfied & Done & No carried action \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Deviations and Recovery}
+\begin{itemize}
+  \item \textbf{MRNet-style baseline (M2).} The architecture, training and evaluation code and six
+        unit tests are complete and a synthetic end-to-end run passed, but the GPU run did not
+        fit before submission. It is rescheduled as the first FYP-2 evaluation task.
+  \item \textbf{Scope of secondary targets.} PCL, LCL, fat-pad and plica labels are absent from
+        the dataset. A request for a dataset that covers them was drafted; further acquisition
+        is paused pending the supervisor's decision.
+  \item \textbf{Early completion.} Grad-CAM, missing-plane testing, efficiency measurement and the
+        demonstration (planned for M5--M6) were completed in Iteration~2.
+\end{itemize}
+
+\section{Individual Contribution}\label{sec:contrib}
+Each member owns distinct modules, and their commits are recorded in the repository
+\texttt{github.com/griraj/Knee-Abnormality-FYP} (Appendix~\ref{app:repo}).
+
+\begin{table}[htbp]\centering\small
+\caption{Contribution of each team member}\label{tab:contrib}
+\begin{tabular}{@{}p{2.8cm}p{5.2cm}p{4.4cm}@{}}
+\toprule
+Member & Owned modules & Repository evidence (commits) \\
+\midrule
+Awais Basheer (23I-0506) & Data pipeline and DICOM preprocessing; label audit, expert cache and folds; report-label extraction and gating; expanded dataset; integrated demonstration; MRNet-style baseline & d9fd608, f9e8385, 564a401, 9d277e7, a2b5be2, 8c0e221, 9d083b8 \\
+Gri Raj (23I-0601) & ResNet18 training; controlled and expanded backbone comparison; slice-level and plane-level fusion; reproducibility guide and release notebook & a2bc4c3, 34772c7, 03d83ca, 1463c1e, 8accb97, afd88e0, cb4a3c8, 40bf958, 68ad8ea \\
+Sardar Muneeb ur Rehman (23I-6076) & Validation and plane comparison; result audits; research comparison; Grad-CAM; missing-plane robustness; efficiency benchmark; release audit & e595ad9, 0333ad3, ee7f739, 43edb92, a271a24, e7eb1f9, 6023a34, e5a90d0, 03af2d9, 8b39840 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Integration, testing, ethics and documentation are shared responsibilities.
+
+\section{Risks and Mitigation}
+\begin{table}[htbp]\centering\small
+\caption{Risks and mitigation}\label{tab:risks}
+\begin{tabular}{@{}p{3.6cm}p{3.0cm}p{5.8cm}@{}}
+\toprule
+Risk & Impact & Mitigation \\
+\midrule
+Only 58 expert studies & Wide intervals, unstable ranking & Paired intervals, fixed protocol, no tuning on held-out data \\
+Missing proposal targets & Central aim not testable & Documented scope; supervisor decision on data \\
+Noisy weak labels & Misleading supervision & Gating on training experts; weak weight 0.25; unknowns masked \\
+Kaggle resets and quotas & Lost work, delays & Versioned private artifacts; resumable, hash-checked checkpoints \\
+Premature clinical use & Patient harm & Research-only labelling; no deployment \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ================================ Chapter 6 =================================
+\chapter{Iteration 1: Data Pipeline and Baseline}\label{ch:it1}
+
+\section{Objectives and Selected Features}
+Prove that the RSNA data can be indexed and prepared by plane, and establish a reproducible
+multi-plane baseline: input inventory, label audit, series-to-folder mapping, plane selection,
+slice preprocessing, single-plane and fused model training, and three-fold evaluation.
+
+\section{Design}
+Studies with all twelve labels observed were selected. Series metadata were joined to DICOM
+folders; for each plane a fluid-sensitive series was preferred (largest series otherwise); eight
+evenly spaced slices were sampled by instance number and resized to $224\times224$. A compact
+CNN encoded each slice, slice features were averaged per plane, and the three plane features
+were concatenated into a 12-output classifier. Single-plane models used the same encoder.
+
+\section{Implementation}
+The notebook discovers the competition input, audits schemas, maps series, applies the DICOM
+rescale slope and intercept, inverts MONOCHROME1 images, normalises by the 1st and 99th
+percentiles and resizes with bilinear interpolation. A deterministic three-fold split of 20,
+19 and 19 studies ensures every target has positives and negatives in every fold. Each fold was
+trained for four epochs with batch size four and AdamW; ROC AUC and average precision were
+computed from out-of-fold predictions.
+
+\section{Results}
+\begin{table}[htbp]\centering\small
+\caption{Iteration 1: pooled out-of-fold macro metrics (58 studies)}\label{tab:it1}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Input & Macro AUROC & Macro AP & Mean fold AUROC & Fold SD \\
+\midrule
+Sagittal & 0.496 & 0.387 & 0.510 & 0.050 \\
+Coronal & 0.506 & 0.375 & 0.529 & 0.026 \\
+Axial & 0.512 & 0.412 & 0.503 & 0.090 \\
+Three-plane fusion & 0.502 & 0.369 & 0.529 & 0.015 \\
+\bottomrule
+\end{tabular}
+\end{table}
+All configurations were close to chance, and fusion did not beat single planes. Keyword rules
+for report labels had low and variable agreement with expert labels and were not used.
+
+\section{Testing}\label{sec:it1-tests}
+\begin{table}[htbp]\centering\small
+\caption{Iteration 1 test cases}\label{tab:tests1}
+\begin{tabular}{@{}p{0.9cm}p{3.6cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+ID & Input / procedure & Expected & Actual \\
+\midrule
+T-01 & Discover competition input & Root and schema found & Passed \\
+T-02 & Count fully labelled studies & Complete cases identified & 58 complete; 4,349 excluded \\
+T-03 & Match selected series to folders & All matched & 336/336 matched \\
+T-04 & Plane coverage of 58 studies & 3 planes each & 58/58 per plane \\
+T-05 & Build cache & $(58,3,8,224,224)$ uint8 & As expected, range [0,255] \\
+T-06 & Check arrays and labels & Finite, aligned & Passed \\
+T-07 & Create folds & Each study held out once & 20/19/19; passed \\
+T-08 & Committed Kaggle rerun & Success & Passed \\
+T-09 & Fusion superiority & Fusion > single planes & Not demonstrated (reported) \\
+T-10 & Missing-plane inference & Defined behaviour & Deferred; done as T-20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Defects fixed.} A cell assumed a manifest persisted across Kaggle session resets and
+failed on an empty working directory; it now rebuilds from persistent inputs. A five-fold split
+could not place every target in every fold and was replaced by the three-fold split.
+
+% ================================ Chapter 7 =================================
+\chapter{Iteration 2: Data Expansion, Model Comparison and Fusion}\label{ch:it2}
+
+\section{Iteration Objectives}
+Iteration~2 completes modules M2 and M3: audit which targets the labels support; enlarge the
+training signal without changing the 58-study expert evaluation cohort; compare a compact CNN
+with an ImageNet-pretrained ResNet18 under matched conditions; develop and compare fusion at
+the slice and plane levels; and report every comparison with uncertainty, selecting the
+simplest design that is not outperformed. All experiments ran on Kaggle (Tesla T4) and are
+saved in the private Module~1 notebook up to Version~18.
+
+\section{Updated Design Artefacts}
+Figure~\ref{fig:arch} shows the implemented architecture, which replaces the Iteration~1 pilot
+architecture. The main design changes since the mid evaluation are the frozen pretrained
+encoder, the weak-label branch used during training, the masked weighted loss and the fusion
+stage selected by ablation.
+
+\begin{figure}[htbp]\centering
+\resizebox{!}{0.62\textheight}{\DiagArchitecture}
+\caption{Implemented system architecture (Iteration 2)}\label{fig:arch}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\DiagClass}
+\caption{Class diagram of the main data and model objects}\label{fig:class}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\DiagDeployment}
+\caption{Component and deployment diagram}\label{fig:deploy}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\resizebox{!}{0.6\textheight}{\DiagActivity}
+\caption{Activity diagram of the training and evaluation protocol}\label{fig:activity}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\DiagSequence}
+\caption{Sequence diagram of demonstration generation and use}\label{fig:sequence}
+\end{figure}
+
+\textbf{Design decisions and rationale.}
+\begin{itemize}
+  \item \emph{Frozen encoder:} with 38--39 training experts per fold, fine-tuning 11 million
+        parameters would overfit; freezing leaves 99,148 trainable parameters.
+  \item \emph{Weak labels with gates:} adds supervision from 4,349 studies while keeping the
+        expert cohort untouched for evaluation.
+  \item \emph{Saved sample schedules:} compared models see exactly the same batches, so
+        differences come from the model, not the data order.
+  \item \emph{Concatenation:} chosen because no alternative was reliably better (Section~\ref{sec:fusion}).
+\end{itemize}
+
+\section{Weak Labels from Radiology Reports}\label{sec:weak}
+A locally run language model, Qwen2.5-3B-Instruct~\cite{qwen25}, reads each report and outputs
+\emph{positive}, \emph{negative} or \emph{unknown} for every target. Report text never leaves the
+Kaggle session, and uncertain or unmentioned findings stay unknown. Each extracted label type
+(target and sign) is accepted only if, on the training-fold expert studies, it was predicted at
+least five times and the lower bound of the 95\% Wilson interval~\cite{wilson1927} for its
+precision is at least 0.5. Held-out experts never influence these gates, and all 58 expert
+studies are excluded from the weak pool.
+
+On the expert reports, agreement on emitted labels ranged from 0.63 (lateral OA) to 0.88
+(Baker's cyst); ACL was never extracted. Between 7 and 9 target-sign combinations passed per
+fold, and after excluding studies whose images failed to decode the weak pools contained
+4,028, 3,908 and 4,050 studies. Because signs are gated separately, some targets receive only
+negative weak labels (for example MCL in fold~0), which adds little ranking information.
+
+\section{Shared Training Protocol}
+All Iteration~2 models use three planes with eight slices each at $224\times224$ (grayscale
+repeated to three channels with ImageNet normalisation); fold-specific training sets of 38--39
+experts plus gated weak studies; batches of two expert and two weak studies from a saved
+schedule; the masked weighted loss of Section~\ref{sec:loss}; AdamW (learning rate $10^{-3}$,
+weight decay $10^{-4}$); four epochs with the final epoch kept; and seeds 42, 43 and 44.
+Evaluation uses the 58 expert studies, each predicted once by the model that did not train on
+it. Main contrasts use seed~42 with a 95\% interval from 1,000 paired study-level bootstrap
+resamples; seed-to-seed SD is reported separately.
+
+\section{Backbone Comparison}
+\begin{table}[htbp]\centering\small
+\caption{Backbone comparison, 58 expert studies, mean over three seeds}\label{tab:backbone}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Training data & Model & Macro AUROC & Macro AP \\
+\midrule
+Expert only & Compact CNN (13,076 parameters) & 0.494 & 0.366 \\
+Expert only & ResNet18, random init, frozen & 0.512 & 0.383 \\
+Expert only & ResNet18, ImageNet, frozen & 0.542 & 0.430 \\
+Expert + weak & Compact CNN & 0.501 & 0.377 \\
+Expert + weak & ResNet18, ImageNet, frozen (99,148 trainable) & \textbf{0.568} & \textbf{0.435} \\
+\bottomrule
+\end{tabular}
+\end{table}
+With weak labels, the seed-42 difference (ResNet18 minus CNN) was $+0.059$, 95\% interval
+$[-0.026, 0.136]$. The interval includes zero, so a reliable advantage is not established,
+although every comparison favours the pretrained encoder. Expert-only and expert+weak rows
+differ in both data and number of updates, so their difference is descriptive.
+Figure~\ref{fig:expanded} shows seed-level and class-wise results; class-wise values are in
+Appendix~\ref{app:classwise}.
+
+\fig{figures/expanded_comparison.png}{Compact CNN versus frozen ResNet18: macro AUROC per seed (left) and class-wise AUROC (right)}{fig:expanded}
+
+\section{MRNet-Style Reference Baseline}\label{sec:mrnet}
+To position the project against the foundational lightweight multi-plane model, MRNet was
+re-implemented on the RSNA protocol (\texttt{mrnet\_baseline}): a separate ImageNet
+AlexNet~\cite{krizhevsky2012} per plane, fine-tuned end to end; spatial average then max pooling
+over slices; per-target logistic regression over the three plane probabilities, fitted on
+outer-training experts only; Adam with learning rate $10^{-5}$ and weight decay $0.01$. It uses
+this project's folds, schedules, masked loss and evaluation. The implementation passes six unit
+tests and a synthetic end-to-end run with checkpoint replay and resumption. The full GPU run did
+not fit before this submission and is the first evaluation task of FYP-2; no MRNet-style score
+is therefore reported here.
+
+\section{Fusion Architecture Development}\label{sec:fusion}
+\subsection{Slice-level fusion}
+Mean pooling, element-wise max pooling (as in MRNet) and gated attention
+pooling~\cite{ilse2018} (initialised to uniform weights) were compared within each plane, with
+planes concatenated.
+
+\begin{table}[htbp]\centering\small
+\caption{Slice-level fusion ablation (mean over three seeds)}\label{tab:slicefusion}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Slice pooling & Macro AUROC & Macro AP \\
+\midrule
+Mean & \textbf{0.567} & \textbf{0.437} \\
+Gated attention & 0.548 & 0.416 \\
+Max & 0.523 & 0.408 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Attention minus mean on seed~42 was $-0.011$, interval $[-0.056, 0.041]$; mean pooling was kept.
+
+\subsection{Plane-level fusion}
+With mean slice pooling fixed, three plane-fusion strategies were compared:
+\textbf{feature-level concatenation} of the three 512-dimensional plane embeddings;
+\textbf{late fusion}, in which each plane has its own classifier and the available planes'
+logits are averaged; and \textbf{cross-plane attention}, in which each plane attends to the others
+and the result is added through a gate initialised at zero, following the idea of
+CoPAS~\cite{qiu2024} on frozen 2D features. The concatenation arm reuses the exact features,
+initial head and schedules of the backbone experiment and reproduced its predictions within
+$3\times10^{-8}$ for all seeds.
+
+\begin{table}[htbp]\centering\small
+\caption{Plane-level fusion ablation (mean over three seeds)}\label{tab:planefusion}
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Plane fusion & Trainable parameters & Macro AUROC (SD) & Macro AP \\
+\midrule
+Feature-level (concat) & 99,148 & 0.568 (0.018) & 0.435 \\
+Late fusion & 100,836 & 0.579 (0.012) & 0.446 \\
+Cross-plane attention & 167,375 & 0.556 (0.010) & 0.430 \\
+\bottomrule
+\end{tabular}
+\end{table}
+On seed~42, late minus concat was $-0.001$ ($[-0.046, 0.043]$) and attention minus concat was
+$-0.021$ ($[-0.050, 0.006]$). Late fusion had the highest seed mean but was indistinguishable
+from concat on the prespecified seed. The attention gates moved away from zero (mean absolute
+value 0.41), but this did not improve discrimination.
+
+\begin{table}[htbp]\centering\small
+\caption{Macro AUROC with simulated missing planes, by fusion strategy}\label{tab:planemissing}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Available planes & Concat & Late & Cross-plane attention \\
+\midrule
+All three & 0.568 & 0.579 & 0.556 \\
+Coronal + axial & 0.537 & 0.579 & 0.549 \\
+Sagittal + axial & 0.535 & 0.550 & 0.531 \\
+Sagittal + coronal & 0.558 & 0.573 & 0.540 \\
+Axial only & 0.520 & 0.544 & 0.509 \\
+Coronal only & 0.551 & 0.556 & 0.540 \\
+Sagittal only & 0.519 & 0.543 & 0.506 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{figures/plane_fusion_comparison.png}{Plane fusion strategies: macro AUROC with seed SD (left) and under simulated missing planes (right); dashed line = chance}{fig:planefusion}
+
+\subsection{Selected architecture}
+No fusion alternative reliably outperformed the simplest design. The selected architecture is
+a frozen ImageNet ResNet18 slice encoder~\cite{he2016}, mean pooling over slices, concatenation
+of the three planes and a 1536--64--12 classifier. Late fusion is the preferred alternative when
+planes may be missing, because it degraded least (Table~\ref{tab:planemissing}).
+
+\section{Explainability, Robustness and Efficiency}
+\textbf{Grad-CAM.} Maps were generated for all 12 targets on three held-out cases (36 grids of 24
+slices) from the final ResNet18 residual block (Figure~\ref{fig:gradcam}). Checkpoints reproduced
+held-out predictions and maps were deterministic. They show model attribution, not validated
+lesion localisation.
+
+\fig{figures/case2_target02.png}{Grad-CAM for held-out case 2, medial meniscus target, all 24 sampled slices}{fig:gradcam}
+
+\textbf{Missing planes.} With the selected model, removing one plane at inference reduced macro
+AUROC from 0.567 to between 0.533 and 0.559; keeping a single plane gave 0.515 to 0.549. Models
+were trained with complete studies, so this is descriptive, not a robustness guarantee.
+
+\begin{table}[htbp]\centering\small
+\caption{Efficiency on a Tesla T4 (preprocessed 24-slice study, batch size 1)}\label{tab:eff}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Parameters & Trainable & Median latency & Peak memory \\
+\midrule
+Compact CNN & 13,076 & 13,076 & 1.32 ms & 41 MiB \\
+Frozen ResNet18 (selected) & 11,275,660 & 99,148 & 22.96 ms & 178 MiB \\
+\bottomrule
+\end{tabular}
+\end{table}
+Timing covers normalisation, encoding, fusion, classification and sigmoid on GPU-resident
+inputs (360 synchronised timings); disk loading and DICOM decoding are excluded.
+
+\textbf{Demonstration.} An interactive page presents three held-out cases with target scores,
+expert labels, Grad-CAM and plane-removal controls (Figure~\ref{fig:demo}). It is generated from
+fresh checkpoint inference, with 21 prediction replays and 36 attribution scores verified; the
+browser replays these verified predictions and does not run the model itself.
+
+\fig{figures/demo_full.png}{Demonstration page: held-out case 1 with scores, expert labels and Grad-CAM}{fig:demo}
+\fig{figures/demo_missing.png}{Demonstration with the axial plane removed: scores change and Grad-CAM is hidden}{fig:demo-missing}
+
+\section{Testing and Validation}
+Testing covers unit tests of core logic (run by CI), runtime assertions in every experiment,
+checkpoint replay on saved models and hash checks on saved outputs.
+
+\begin{longtable}{@{}p{0.9cm}p{4.2cm}p{3.4cm}p{3.6cm}@{}}
+\caption{Iteration 2 test cases}\label{tab:tests2}\\
+\toprule
+ID & Input / procedure & Expected & Actual \\
+\midrule
+\endfirsthead
+\toprule
+ID & Input / procedure & Expected & Actual \\
+\midrule
+\endhead
+T-11 & Targets containing NaN (unknown) in a batch & Zero loss and gradient from unknowns & Passed (runtime gradient probe) \\
+T-12 & Gate fitting with held-out experts present & Gates use training experts only & Passed (unit test) \\
+T-13 & Build weak pools for all folds & No expert study in any pool & Passed (assertion) \\
+T-14 & Generate schedules for two models & 2 expert + 2 weak per batch; identical & Passed (unit test, hashes) \\
+T-15 & Compare training and held-out IDs & Disjoint in every fold & Passed (all runs) \\
+T-16 & Replay each checkpoint on a held-out study & Matches saved prediction & Passed: 18 backbone, 27 slice, 27 plane fits \\
+T-17 & Zero gate; absent planes; all planes absent & Equals concat; no influence; rejected & Passed (unit, runtime) \\
+T-18 & Concat control vs earlier ResNet18 run & Identical predictions & Max difference $3\times10^{-8}$ \\
+T-19 & Grad-CAM on 3 cases $\times$ 12 targets & Finite, bounded, repeatable & Passed, 36 maps \\
+T-20 & Seven plane-availability masks & Defined scores for each & Passed \\
+T-21 & Efficiency replay of saved checkpoints & Same predictions while timing & Passed, 360 timings \\
+T-22 & Saved outputs vs recorded SHA-256 & All match & Passed (release audit) \\
+T-23 & MRNet-style model on synthetic data & Tests pass; replay and resume identical & Passed; GPU run in FYP-2 \\
+T-24 & Edge case: an expert study missing a plane & Fails instead of changing the cohort & Passed (unit test) \\
+\bottomrule
+\end{longtable}
+
+\begin{table}[htbp]\centering\small
+\caption{Automated unit tests (run locally and by GitHub Actions)}\label{tab:unit}
+\begin{tabular}{@{}p{5.4cm}cp{6.0cm}@{}}
+\toprule
+Test module & Tests & Covers \\
+\midrule
+\texttt{test\_report\_labels} & 6 & Status parsing, unknowns kept, Wilson gate, fold gating \\
+\texttt{test\_expanded\_dataset} & 2 & Missing-plane handling, unknowns preserved \\
+\texttt{test\_expanded\_comparison} & 3 & Identical schedules, 2+2 batches, protocol guard \\
+\texttt{test\_plane\_fusion} & 8 & Fusion heads, masks, bootstrap \\
+\texttt{test\_mrnet\_baseline} & 6 & MRNet model, combiner, replay \\
+\midrule
+Total & 25 & All pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Defects and corrective actions.} (1) The first plane-fusion run compared its control with
+the slice-fusion mean model and flagged a difference; that run had re-encoded slice features
+separately, so the control was re-pointed to the run with identical features and then matched
+within $3\times10^{-8}$. (2) Kaggle working storage is cleared between sessions; a setup step
+now restores versioned private artifacts and every experiment resumes from hash-checked
+checkpoints.
+
+\section{Iteration Outcome and Limitations}\label{sec:it2-limits}
+The pipeline, models and results are verified and reproducible from saved artifacts. However:
+\begin{itemize}
+  \item all scores are close to chance (best macro AUROC about 0.58) and every paired interval
+        includes zero; with 58 expert studies intervals are up to about 0.16 AUROC wide;
+  \item PCL, LCL, fat-pad and plica findings are not labelled, so the central secondary targets
+        cannot yet be evaluated;
+  \item weak labels are noisy and, for several targets, one-sided;
+  \item folds are study-disjoint only, there is no external validation, and full clean-room
+        retraining from the release package has not been repeated.
+\end{itemize}
+
+% ================================ Chapter 8 =================================
+\chapter{Implementation Details}\label{ch:impl}
+
+\section{Preprocessing}
+For each study and plane, the selected series' slices are ordered by instance number and eight
+indices are taken at evenly spaced positions. Pixel values are converted with the DICOM rescale
+slope and intercept, MONOCHROME1 images are inverted, intensities are clipped to the 1st--99th
+percentile range and scaled to [0, 255], and slices are resized to $224\times224$. A study tensor
+has shape $3\times8\times224\times224$ (uint8).
+
+\section{Weak-Label Gate}
+For a target--sign pair with $k$ correct predictions out of $n$ emitted on training-fold
+experts, $\hat p = k/n$ and the Wilson lower bound with $z = 1.96$ is
+\[
+L = \frac{\hat p + \frac{z^2}{2n} - z\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}} .
+\]
+The pair is accepted for that fold if $n \ge 5$ and $L \ge 0.5$; otherwise its weak labels are
+set to unknown.
+
+\section{Masked Weighted Loss}\label{sec:loss}
+For study $i$ with observed-target mask $m_{it}$, source weight $w_i$ (1 for experts, 0.25 for
+weak) and positive weights $c_t = \mathrm{clip}(N^-_t/N^+_t, 1, 5)$ from training experts,
+\[
+\ell_i = \frac{\sum_t m_{it}\,\mathrm{BCE}_{c_t}(z_{it}, y_{it})}{\sum_t m_{it}}, \qquad
+\mathcal{L} = \frac{\sum_i w_i \ell_i}{\sum_i w_i}.
+\]
+Unknown targets therefore contribute neither loss nor gradient (checked by a gradient probe at
+runtime), and a batch containing a study with no observed target raises an error.
+
+\section{Fusion Heads}
+Slice embeddings $s_{p,k}\in\mathbb{R}^{512}$ for plane $p$ and slice $k$ are pooled by the
+mean $h_p = \frac18\sum_k s_{p,k}$, by the element-wise maximum, or by gated
+attention~\cite{ilse2018} with weights
+\[ a_k \propto \exp\!\big(w^\top(\tanh(V s_k)\odot\sigma(U s_k))\big). \]
+\emph{Concat:} $f = [h_\text{sag}; h_\text{cor}; h_\text{ax}]$ feeds a 1536--64--12 MLP.
+\emph{Late:} $z = \frac{1}{|P|}\sum_{p\in P} g_p(h_p)$ over available planes $P$.
+\emph{Cross-plane attention:} tokens $t_p = \mathrm{LN}(h_p + e_p)$ with plane embeddings $e_p$;
+scaled dot-product attention ($d=64$) over present planes gives context $c_p$; the fused token
+is $h_p + \gamma c_p$ with gate $\gamma$ initialised to zero, so training starts from concat.
+A missing plane's pooled feature is set to zero (concat) or excluded (late, attention).
+
+\section{Statistics}
+Macro AUROC and AP average the per-target values over the 12 targets on out-of-fold
+predictions. Paired contrasts resample the 58 studies with replacement 1,000 times (fixed
+generator seed) and recompute both models' macro AUROC on the same resample; the 2.5th and
+97.5th percentiles of the difference form the interval. These intervals are conditional on
+the fitted models.
+
+\section{Reproducibility and Verification}
+Every checkpoint stores its protocol, data-frame and schedule hashes and is resumed only if they
+match. Verification cells reload checkpoints, push held-out studies through the full image path
+and compare with saved predictions; a release audit compares saved outputs with recorded SHA-256
+hashes. The repository's GitHub Actions workflow (\texttt{.github/workflows/tests.yml}) checks the
+syntax of every module and notebook, runs the 25 unit tests on CPU and verifies the source
+manifest hashes on each push.
+
+\section{Tools and Technologies}
+Python, PyTorch~\cite{paszke2019}, torchvision, scikit-learn~\cite{pedregosa2011}, NumPy,
+pandas, pydicom, Pillow, matplotlib, Hugging Face Transformers (Qwen2.5), Kaggle notebooks
+(Tesla T4, PyTorch 2.11, CUDA 12.8), Git and GitHub Actions. External tools and AI assistance
+are disclosed in Appendix~\ref{app:form13}.
+
+% ================================ Chapter 9 =================================
+\chapter{User Manual}\label{ch:manual}
+
+\section{Requirements}
+\textbf{Software:} a Kaggle account with the RSNA Knee Abnormality Detection competition rules
+accepted; access to the private artifact dataset\\
+\texttt{griraj/module-1-m3-version-11-private-artifacts};\\
+a modern web browser for the demonstration. For local tests: Python 3.10 or later with
+\texttt{numpy}, \texttt{pandas}, \texttt{scikit-learn} and CPU PyTorch.
+\textbf{Hardware:} Kaggle GPU (Tesla T4 or better) for training and inference; any computer for
+the tests and the demonstration page.
+
+\section{Viewing the Demonstration}
+\begin{enumerate}
+  \item Open \texttt{m3\_integrated\_demo/index.html} (from the Module~1 Version~18 outputs) in a browser.
+  \item Choose a held-out study and a Grad-CAM target from the drop-down lists.
+  \item Untick a plane to simulate a missing plane; scores and their change ($\Delta$) update and
+        Grad-CAM is hidden. Press \emph{Restore all planes} to return.
+  \item Press \emph{Download case scores} to export the scores as CSV.
+\end{enumerate}
+
+\section{Regenerating the Demonstration with Fresh Inference}
+\begin{enumerate}
+  \item In Kaggle, create a notebook, enable the GPU and attach the competition data, the private
+        artifact dataset and the Module~1 output.
+  \item Run \texttt{integrated\_demo.ipynb}; it loads each case's held-out checkpoint, scores all
+        seven plane combinations, generates Grad-CAM and checks everything against saved outputs.
+  \item Download \texttt{/kaggle/working/m3\_integrated\_demo/index.html}.
+\end{enumerate}
+
+\section{Running Experiments and Tests}
+\begin{itemize}
+  \item Follow \texttt{README.md} for the execution order: preparation, expanded training,
+        slice fusion, plane fusion, then Grad-CAM, missing planes, efficiency and demonstration.
+        Each notebook ends with a verification cell that must pass.
+  \item Local tests (from the project folder):\\
+        \texttt{python -m unittest test\_report\_labels}\\
+        \texttt{\ \ test\_expanded\_dataset test\_expanded\_comparison}\\
+        \texttt{\ \ test\_plane\_fusion test\_mrnet\_baseline}
+  \item On GitHub, every push runs the same tests automatically (Actions tab).
+\end{itemize}
+
+\section{Limitations for Users}
+Scores are uncalibrated research outputs on 12 RSNA targets and must not be used for diagnosis.
+The demonstration covers three cached held-out studies; scoring arbitrary uploaded studies is
+planned for FYP-2.
+
+% ================================ Chapter 10 ================================
+\chapter{Conclusions and FYP-2 Plan}\label{ch:conclusion}
+
+\section{Conclusions}
+FYP-1 produced a reproducible, tested multi-plane pipeline on the RSNA knee MRI data and used
+it to compare backbones and fusion strategies under one controlled protocol. Weak labels gated
+on training experts enlarged the training signal without touching the evaluation cohort. A
+frozen ImageNet ResNet18 consistently scored above a compact CNN, but the advantage is not
+statistically established. Neither attention-based slice pooling nor late or cross-plane
+attention fusion reliably beat mean pooling with concatenation, which was selected as the
+simplest adequate design; late fusion degraded least when planes were missing. Explainability,
+robustness and efficiency analyses were completed ahead of plan. These conclusions are limited
+by the 58-study expert cohort, unsupported secondary targets and the absence of external
+validation; they do not establish clinical usefulness.
+
+\section{FYP-2 Evaluation Plan}
+\begin{itemize}
+  \item \textbf{Baseline:} run the MRNet-style baseline on the same folds and report its macro
+        AUROC and AP, paired differences against the selected model and same-session latency.
+  \item \textbf{Metrics:} macro and per-class AUROC and AP with paired study-level intervals; add
+        sensitivity, specificity and F1 at thresholds fixed on training data only.
+  \item \textbf{Class imbalance (M4):} compare class weighting with focal loss and balanced
+        sampling under the same protocol.
+  \item \textbf{Robustness:} train with plane dropout and re-test all seven plane combinations.
+  \item \textbf{Efficiency:} compare latency, memory and parameters of the selected model,
+        the MRNet-style baseline and any new variant in the same session.
+  \item \textbf{System:} an inference interface that scores a new study end to end (DICOM to
+        scores and Grad-CAM), with integration tests in CI.
+  \item \textbf{Scope:} with the supervisor, decide whether an approved dataset covering PCL, LCL,
+        fat-pad and plica findings can be obtained; otherwise state the reduced scope formally.
+\end{itemize}
+
+\section{Recommendations}
+Report every comparison with paired intervals, keep the expert cohort untouched for evaluation,
+and prefer the simplest design unless an alternative is reliably better. Any clinical use would
+require calibrated outputs, external validation and regulatory review.
+
+% ================================ References ================================
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{References}
+\markboth{References}{}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+% ================================ Appendices ================================
+\appendix
+
+\chapter{Form 10: Panel Action Register}\label{app:form10}
+This register carries forward every action raised at the proposal defense and the FYP-1 mid
+evaluation. The panel-status column is completed by the panel.
+
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}@{}}
+\toprule
+ID & Raised at & Required action / criticism & Owner(s) & Due by & Status & Evidence link / note & Panel status \\
+\midrule
+\endhead
+A1 & Proposal defense & Align the project direction; the work resembles Sir Mohsin's work, so check the similarity. & All members & FYP-1 Final & Done & Published ideas (MRNet, CoPAS, attention MIL) and our design compared on the same dataset (Table~\ref{tab:sameData}, Sec.~\ref{sec:fusion}). & \\
+A2 & Proposal defense & Compare with FYP F26-177-KneeWS; comparing two datasets is not the right direction. & All members & FYP-1 Final & Partly & All comparisons use one dataset and protocol (Ch.~\ref{ch:it2}); project comparison awaits material. & \\
+A3 & Proposal defense & A better dataset will give better results. & All members & FYP-1 Mid & Done & RSNA dataset with gated weak labels (Sec.~\ref{sec:weak}, Table~\ref{tab:scope}). & \\
+A4 & Proposal defense & Strong justification of the work for three members over one year. & All members & FYP-1 Mid & Done & Owned modules and commits (Table~\ref{tab:contrib}); six-module plan (Table~\ref{tab:progress}). & \\
+A5 & FYP-1 Mid & Supervisor satisfied with progress; no corrective action. & -- & -- & Done & No carried action. & \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\chapter{Form 13: External Tool / API / GenAI Disclosure Sheet}\label{app:form13}
+This sheet states the contribution boundary between external tools and the group's own work.
+Categories follow the handbook: Support, Core-assist or Core replacement. No external tool
+replaces the core contribution.
+
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Tool / API / model & Used in which part & Category & Student contribution beyond the tool & Validation / risk control \\
+\midrule
+\endhead
+ImageNet ResNet18 (torchvision) & Frozen slice encoder & Core-assist & Multi-slice, multi-plane pipeline; trainable heads; fusion designs; matched protocol; masked loss & Compared with a scratch CNN and a random-initialised ResNet18 under identical folds and schedules; paired intervals \\
+\addlinespace
+Qwen2.5-3B-Instruct (Hugging Face) & Weak labels from reports & Core-assist & Prompt and output schema; parsing; per-fold Wilson gates on training experts; unknowns masked & Gates use training experts only; evaluation only on expert labels; unit tests \\
+\addlinespace
+ImageNet AlexNet (torchvision) & MRNet-style baseline & Support & Re-implementation on the project's folds, schedules and loss; logistic plane combiner & Unit tests, replay and resume checks; reported as a re-implementation \\
+\addlinespace
+PyTorch, scikit-learn, NumPy, pandas, pydicom, matplotlib & Training, metrics, data, DICOM, plots & Support & All models, pipelines, statistics and audits written by the group & 25 unit tests in CI; verification cell in every notebook \\
+\addlinespace
+Kaggle notebooks (Tesla T4) & Execution environment & Support & Experiment design, versioned artifacts, resumable checkpoints & Saved versions with outputs; checkpoint replays \\
+\addlinespace
+Claude Code (Anthropic) & Drafting and reviewing code for the plane-fusion ablation, the MRNet-style baseline, their tests and the CI workflow; drafting report text, diagrams and slides & Core-assist & The group set the research questions, fusion variants, baseline choice and protocol, ran all experiments on Kaggle, reviewed and accepted the code and results & Unit tests; full Kaggle runs with verification cells; concat control reproduced the earlier run within $3\times10^{-8}$; every number traced to saved outputs \\
+\addlinespace
+OpenAI Codex & \pending{which modules or notebooks} & \pending{Support or Core-assist} & \pending{what the group designed, reviewed and changed} & Unit tests, Kaggle verification cells, results traced to saved outputs \\
+\addlinespace
+ChatGPT (OpenAI) & \pending{e.g.\ explanations, debugging hints, wording} & \pending{Support or Core-assist} & \pending{what the group wrote or decided} & \pending{how outputs were checked} \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\textbf{Student declaration.} We confirm that the above disclosure is accurate to the best of our
+knowledge. Hiding core tool, API or GenAI use may lead to mark deduction, re-defense,
+re-scoping or academic integrity action.
+
+\begin{center}
+\begin{tabular}{@{}p{0.38\linewidth}p{0.34\linewidth}p{0.2\linewidth}@{}}
+\toprule
+Member & Signature & Date \\
+\midrule
+Awais Basheer (23I-0506) & & \\[0.6cm]
+Gri Raj (23I-0601) & & \\[0.6cm]
+Sardar Muneeb ur Rehman (23I-6076) & & \\[0.6cm]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chapter{Class-Wise Results}\label{app:classwise}
+\begin{table}[htbp]\centering\small
+\caption{Class-wise out-of-fold AUROC and AP, expert + weak training (mean over three seeds)}\label{tab:classwise}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Compact CNN} & \multicolumn{2}{c}{Frozen ResNet18} \\
+Target & AUROC & AP & AUROC & AP \\
+\midrule
+ACL & 0.474 & 0.474 & 0.510 & 0.416 \\
+MCL & 0.401 & 0.144 & 0.562 & 0.201 \\
+Medial meniscus & 0.531 & 0.493 & 0.724 & 0.723 \\
+Lateral meniscus & 0.558 & 0.419 & 0.609 & 0.483 \\
+Medial OA & 0.487 & 0.300 & 0.572 & 0.392 \\
+Lateral OA & 0.603 & 0.255 & 0.516 & 0.289 \\
+PF OA & 0.510 & 0.465 & 0.595 & 0.492 \\
+Effusion & 0.614 & 0.718 & 0.632 & 0.731 \\
+Synovitis & 0.503 & 0.449 & 0.677 & 0.601 \\
+Baker's cyst & 0.501 & 0.240 & 0.452 & 0.227 \\
+Contusion & 0.500 & 0.326 & 0.511 & 0.354 \\
+Fracture & 0.327 & 0.248 & 0.456 & 0.309 \\
+\midrule
+Macro & 0.501 & 0.377 & 0.568 & 0.435 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Positive counts among the 58 expert studies range from 9 (MCL) to 35 (effusion), so class-wise
+values are highly uncertain.
+
+\chapter{Repository and CI Evidence}\label{app:repo}
+\textbf{Repository:} \url{https://github.com/griraj/Knee-Abnormality-FYP}. It contains the
+source modules, notebooks, tests, documentation and this report's sources; MRI data, reports,
+identifiers, caches, checkpoints and credentials are excluded (\texttt{.gitignore}).
+
+\textbf{Automated testing:} \texttt{.github/workflows/tests.yml} runs on every push and pull request:
+syntax check of all modules and notebooks, 25 unit tests on CPU PyTorch and the source-manifest
+hash check.
+
+\textbf{Kaggle evidence:} private notebook \texttt{griraj/module-1} (Version~18 with outputs) and
+the private artifact dataset listed in Chapter~\ref{ch:manual}.
+
+\chapter{Meeting and Progress Evidence}
+Team meetings were held online through WhatsApp and Google Meet; the chats and voice messages
+are the record of discussions and decisions. Meetings with the supervisor, Dr.\ Labiba Fahad,
+were held in person at her office, and the team maintains a WhatsApp group with the supervisor
+for progress updates.
+
+\end{document}

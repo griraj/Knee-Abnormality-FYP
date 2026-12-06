@@ -1,0 +1,38 @@
+FYP-1 FINAL SUBMISSION - F26-187-KneeMRI-AI
+Difficult Secondary Knee MRI Abnormality Detection
+
+Deliverables
+  report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf        final report (Forms 10 and 13 in Appendices A and B)
+  report/FYP1-FinalPresentation-F26-187-KneeMRI-AI.pptx presentation, 12 slides with speaker notes
+  report/FYPPoster-F26-187-KneeMRI.pdf                  poster
+  report/FYP1-FinalReport.tex, diagrams.tex, references.bib, figures/   report sources (XeLaTeX)
+
+Code and tests
+  *.py / *.ipynb      pipeline, experiments, Grad-CAM, missing planes, efficiency, demo
+  test_*.py              25 unit tests:  python -m unittest test_report_labels
+                            test_expanded_dataset test_expanded_comparison
+                            test_plane_fusion test_mrnet_baseline
+  .github/workflows/tests.yml   CI: syntax check, unit tests, manifest hash check on every push
+  SOURCE_MANIFEST.json      SHA-256 hashes of the curated code and report sources
+
+Read next
+  1. README.md                execution order and private Kaggle inputs
+  2. REPORT_NOTES.md          results and scientific limitations
+  3. SUBMISSION_CHECKLIST.md  remaining submission actions
+
+Evidence
+  Saved notebook: Module 1, Version 18 (plane-level fusion)
+  https://www.kaggle.com/code/griraj/module-1
+  Executed copy with outputs: evidence/module-1_version18_executed.ipynb
+  release.ipynb verifies saved evidence without retraining.
+  Private checkpoints and expert MRI cache (owner must grant access):
+  https://www.kaggle.com/datasets/griraj/module-1-m3-version-11-private-artifacts
+
+Demo
+  Open m3_integrated_demo/index.html from the Version 18 outputs in a browser
+  (report Chapter 9). It replays predictions from verified checkpoint inference.
+
+Notes
+  The MRNet-style baseline is implemented and unit-tested; its GPU run is
+  deferred to FYP-2. Only 58 studies have expert labels; weak labels are not
+  expert ground truth. No MRI data, reports, identifiers or credentials are included.

@@ -1,0 +1,183 @@
+% Design diagrams for the FYP-1 final report (TikZ). Each \Diag... macro draws one
+% diagram; the same file is used to render PNGs for the presentation.
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,calc,backgrounds}
+\definecolor{dteal}{HTML}{0B5D7A}
+\definecolor{mteal}{HTML}{1C8C8C}
+\definecolor{lteal}{HTML}{E3F1F3}
+\definecolor{amber}{HTML}{F2A541}
+\definecolor{lamber}{HTML}{FDF0DC}
+\definecolor{ink}{HTML}{1A2B36}
+\definecolor{muted}{HTML}{5C7A8A}
+\definecolor{lgrey}{HTML}{F3F7F9}
+\tikzset{
+  box/.style={draw=dteal, fill=lteal, rounded corners=2pt, align=center, font=\sffamily\footnotesize, text=ink, inner sep=3pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  hbox/.style={box, draw=amber, fill=lamber},
+  gbox/.style={box, draw=muted, fill=lgrey},
+  flow/.style={-{Stealth[length=2mm]}, draw=ink, thin},
+  dflow/.style={flow, dashed},
+  note/.style={font=\sffamily\scriptsize, text=muted, align=left},
+  grp/.style={draw=muted, dashed, rounded corners=3pt, inner sep=5pt},
+  grplabel/.style={font=\sffamily\scriptsize\bfseries, text=muted, anchor=north west},
+}
+
+% ---------------------------------------------------------------------------
+\newcommand{\DiagArchitecture}{%
+\begin{tikzpicture}[node distance=4mm and 3mm]
+\node[gbox, text width=5.2cm] (in) {RSNA metadata (CSV) + read-only DICOM series\\4{,}407 studies; 58 with expert labels};
+\node[box, text width=5.2cm, below=of in] (map) {Series mapper and plane selector\\(fluid-sensitive series preferred)};
+\node[box, text width=5.2cm, below=of map] (pre) {8 evenly spaced slices per plane, 224 × 224;\\rescale, MONOCHROME1 inversion, percentile clip};
+\node[box, text width=1.9cm, below left=6mm and -1.6cm of pre] (es) {Sagittal\\8 slices};
+\node[box, text width=1.9cm, below=6mm of pre] (ec) {Coronal\\8 slices};
+\node[box, text width=1.9cm, below right=6mm and -1.6cm of pre] (ea) {Axial\\8 slices};
+\node[hbox, text width=6.6cm, below=4mm of ec] (enc) {Shared slice encoder: ImageNet ResNet18 (frozen) → 512-d per slice};
+\node[box, text width=6.6cm, below=of enc] (pool) {Slice fusion: mean of 8 slice embeddings per plane (3 × 512-d)};
+\node[hbox, text width=6.6cm, below=of pool] (fuse) {Plane fusion: concatenation (1536-d) → MLP 1536–64–12};
+\node[box, text width=6.6cm, below=of fuse] (out) {12 sigmoid scores (ACL \dots\ Fracture), research use only};
+\foreach \a/\b in {in/map,map/pre,pre/es,pre/ec,pre/ea,es/enc,ec/enc,ea/enc,enc/pool,pool/fuse,fuse/out} \draw[flow] (\a) -- (\b);
+% training side branch
+\node[gbox, text width=3.3cm, right=1.1cm of map] (rep) {Radiology reports\\(never leave Kaggle)};
+\node[box, text width=3.3cm, below=of rep] (llm) {Qwen2.5-3B extracts\\positive, negative\\or unknown};
+\node[box, text width=3.3cm, below=of llm] (gate) {Wilson gate fitted on\\training-fold experts only};
+\node[hbox, text width=3.3cm, below=1.4cm of gate] (loss) {Masked, weighted BCE\\expert 1.0, weak 0.25\\unknown = no loss};
+\draw[flow] (rep) -- (llm); \draw[flow] (llm) -- (gate); \draw[flow] (gate) -- (loss);
+\draw[dflow] (loss.south) |- node[note, pos=0.25, right] {used in training} (fuse.east);
+% analysis
+\node[gbox, text width=6.6cm, below=6mm of out] (ana) {Evaluation: out-of-fold AUROC and AP, paired bootstrap\\Grad-CAM, missing-plane simulation, GPU efficiency, demo};
+\draw[dflow] (out) -- (ana);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------------
+\newcommand{\actor}[2]{% name, position
+  \begin{scope}[shift={#1}, ink, thick]
+  \draw (0,0.55) circle (0.13);
+  \draw (0,0.42) -- (0,0.05); \draw (-0.25,0.3) -- (0.25,0.3);
+  \draw (0,0.05) -- (-0.2,-0.25); \draw (0,0.05) -- (0.2,-0.25);
+  \node[font=\sffamily\footnotesize, below] at (0,-0.28) {#2};
+  \end{scope}}
+\newcommand{\DiagUseCase}{%
+\begin{tikzpicture}[uc/.style={ellipse, draw=dteal, fill=lteal, font=\sffamily\footnotesize, text=ink, align=center, minimum width=3.3cm, minimum height=0.85cm, inner sep=1pt}]
+\node[draw=muted, rounded corners=3pt, minimum width=8.4cm, minimum height=8.6cm, anchor=north] (sys) at (0,4.6) {};
+\node[font=\sffamily\footnotesize\bfseries, text=muted, anchor=north] at (0,4.5) {Knee MRI research prototype (Kaggle + offline demo)};
+\node[uc] (u1) at (-1.6,3.5) {UC-01 Prepare\\multi-plane input};
+\node[uc] (u2) at (-1.6,2.5) {UC-02 Build gated\\weak labels};
+\node[uc] (u3) at (-1.6,1.5) {UC-03 Train and\\compare models};
+\node[uc] (u4) at (-1.6,0.5) {UC-04 Generate\\target scores};
+\node[uc] (u5) at (-1.6,-0.5) {UC-05 Explain score\\(Grad-CAM)};
+\node[uc] (u6) at (-1.6,-1.5) {UC-06 Simulate\\missing planes};
+\node[uc] (u7) at (-1.6,-2.5) {UC-07 Verify and\\reproduce outputs};
+\node[uc] (u8) at (2.3,0.5) {UC-08 Explore\\demo cases};
+\node[uc, fill=lamber, draw=amber] (u9) at (2.3,-2.0) {UC-09 Run tests (CI)\\on every push};
+\actor{(-5.6,0.4)}{Researcher}
+\actor{(5.6,0.4)}{Reviewer}
+\actor{(5.6,-2.3)}{GitHub CI}
+\foreach \u in {u1,u2,u3,u4,u5,u6,u7} \draw[ink] (-5.3,0.7) -- (\u.west);
+\draw[ink] (5.3,0.7) -- (u8.east);
+\draw[ink] (5.3,-2.0) -- (u9.east);
+\draw[dflow] (u3.east) to[bend right=50] node[note, right] {\guillemotleft include\guillemotright} (u1.east);
+\draw[dflow] (u3.east) to[bend right=30] (u2.east);
+\draw[dflow] (u8.west) -- node[note, above, sloped] {replays} (u4.east);\node[note, text width=8cm, align=center] at (0,-3.35) {No clinical use: scores are uncalibrated research outputs.};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------------
+\newcommand{\cls}[4]{% name, position, attributes, operations
+  \node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink,
+        align=left, inner sep=2pt, text width=#4] (#1) at #2 {\textbf{#1}\nodepart{second}#3\nodepart{third}};}
+\newcommand{\DiagClass}{%
+\begin{tikzpicture}[rel/.style={draw=ink, thin}, mult/.style={font=\sffamily\tiny, text=muted}]
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (study) at (0,0)
+ {\textbf{Study}\nodepart{second}studyId\\expertLabels[12] (or none)\\fold (experts only)\nodepart{third}hasAllPlanes()};
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (series) at (-4.2,-0.2)
+ {\textbf{Series}\nodepart{second}seriesId, plane\\fluidSensitive, slices\nodepart{third}selectForPlane()};
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (weak) at (4.2,-0.2)
+ {\textbf{WeakLabelSet}\nodepart{second}status[12] $\in$ \{pos, neg, unknown\}\\weight = 0.25\nodepart{third}applyGate(foldGate)};
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (cache) at (-4.2,-3.0)
+ {\textbf{StudyTensor}\nodepart{second}uint8 [3, 8, 224, 224]\\planeMask[3]\nodepart{third}normalize()};
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (sched) at (0,-3.0)
+ {\textbf{SampleSchedule}\nodepart{second}seed, fold, batches\\2 expert + 2 weak\nodepart{third}sha256()};
+\node[rectangle split, rectangle split parts=3, draw=amber, fill=lamber, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (model) at (4.2,-3.0)
+ {\textbf{FusionModel}\nodepart{second}encoder (frozen)\\slicePool: mean\\planeFusion: concat\nodepart{third}forward(x, planeMask)};
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (ckpt) at (2.1,-5.8)
+ {\textbf{Checkpoint}\nodepart{second}seed, fold, sha256\\scheduleHash\nodepart{third}replay(study)};
+\node[rectangle split, rectangle split parts=3, draw=dteal, fill=lteal, font=\sffamily\scriptsize, text=ink, align=left, text width=3.0cm] (pred) at (-2.1,-5.8)
+ {\textbf{Prediction}\nodepart{second}studyId, scores[12]\\planeMask, model\nodepart{third}toCSV()};
+\draw[rel] (series) -- node[mult, above, pos=0.2] {1..*} node[mult, above, pos=0.85] {1} (study);
+\draw[rel] (study) -- node[mult, above, pos=0.15] {1} node[mult, above, pos=0.8] {0..1} (weak);
+\draw[rel] (series) -- node[mult, right, pos=0.8] {1} (cache);
+\draw[rel] (study.south) -- ++(0,-0.5) -| node[mult, pos=0.9, left] {1} (cache.north east);
+\draw[rel] (weak.south) -- node[mult, right, pos=0.8] {used by} (sched.north east);
+\draw[rel] (sched) -- node[mult, above] {trains} (model);
+\draw[rel] (model) -- node[mult, right] {saved as} (ckpt);
+\draw[rel] (ckpt) -- node[mult, above] {produces} (pred);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------------
+\newcommand{\DiagDeployment}{%
+\begin{tikzpicture}[node distance=3mm]
+\node[gbox, text width=3.0cm] (c1) at (0,0) {Competition input\\(MRI, reports, labels)};
+\node[gbox, text width=3.0cm, below=of c1] (c2) {Private artifact dataset\\(caches, manifests, folds, checkpoints)};
+\node[gbox, text width=3.0cm, below=of c2] (c3) {Previous notebook\\outputs (receipts)};
+\node[grp, fit=(c1)(c2)(c3), label={[font=\sffamily\scriptsize\bfseries, text=muted]above:Kaggle inputs (read-only)}] (inp) {};
+\node[box, text width=3.2cm] (k1) at (5.0,0.2) {Setup and restore\\(rebuild /tmp caches)};
+\node[box, text width=3.2cm, below=of k1] (k2) {Weak-label extraction\\and gating};
+\node[hbox, text width=3.2cm, below=of k2] (k3) {Training and fusion\\experiments};
+\node[box, text width=3.2cm, below=of k3] (k4) {Evaluation, Grad-CAM,\\missing planes, efficiency};
+\node[box, text width=3.2cm, below=of k4] (k5) {Verification cells\\(replay + hashes)};
+\node[grp, fit=(k1)(k5), label={[font=\sffamily\scriptsize\bfseries, text=muted]above:Kaggle GPU session (Tesla T4)}] (kag) {};
+\node[gbox, text width=3.0cm] (o1) at (10.0,-0.6) {/kaggle/working outputs:\\checkpoints, CSVs,\\figures, demo HTML};
+\node[gbox, text width=3.0cm, below=8mm of o1] (o2) {Saved notebook version\\(Module 1, V18)};
+\node[grp, fit=(o1)(o2), label={[font=\sffamily\scriptsize\bfseries, text=muted]above:Saved evidence}] (outg) {};
+\node[box, text width=3.0cm] (g1) at (0,-7.0) {GitHub repository\\(code, tests, report)};
+\node[hbox, text width=3.0cm, right=8mm of g1] (g2) {GitHub Actions:\\syntax, 25 unit tests,\\manifest hashes};
+\node[box, text width=3.0cm] (b1) at (10.0,-7.0) {Reviewer's browser\\(offline demo page)};
+\draw[flow] (inp.east) -- (kag.west |- inp.east);
+\foreach \a/\b in {k1/k2,k2/k3,k3/k4,k4/k5} \draw[flow] (\a) -- (\b);
+\draw[flow] (kag.east |- o1) -- (o1.west);
+\draw[flow] (g1) -- node[note, above] {push} (g2);
+\draw[dflow] (o1.south) -- (o2.north);
+\draw[dflow] (outg.south) -- (b1.north) node[note, midway, right] {download};
+\draw[dflow] (g1.north) -- (inp.south) node[note, midway, left] {notebooks};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------------
+\newcommand{\DiagActivity}{%
+\begin{tikzpicture}[node distance=3.2mm, act/.style={box, text width=5.6cm}, dec/.style={diamond, draw=amber, fill=lamber, font=\sffamily\scriptsize, aspect=2.4, inner sep=1pt, align=center, text=ink}]
+\node[circle, fill=ink, minimum size=3mm] (s) {};
+\node[act, below=of s] (a1) {For each seed (42, 43, 44) and fold (0, 1, 2)};
+\node[act, below=of a1] (a2) {Fit weak-label gates on training-fold experts only};
+\node[act, below=of a2] (a3) {Build training pool: training experts + gated weak studies\\(all 58 experts excluded from the weak pool)};
+\node[act, below=of a3] (a4) {Load saved schedule: each batch = 2 expert + 2 weak};
+\node[act, below=of a4] (a5) {Train 4 epochs, masked weighted BCE; keep final epoch};
+\node[act, below=of a5] (a6) {Save checkpoint with SHA-256 and schedule hash};
+\node[dec, below=of a6] (d1) {Replay matches\\saved prediction?};
+\node[box, draw=red!60!black, fill=red!8, right=8mm of d1, text width=2.3cm] (f) {Stop with error};
+\node[act, below=of d1] (a7) {Predict held-out fold (out-of-fold)};
+\node[dec, below=of a7] (d2) {All seeds and\\folds done?};
+\node[act, below=of d2] (a8) {Macro/class AUROC and AP; paired study bootstrap (1{,}000 draws)};
+\node[circle, draw=ink, double, fill=ink, minimum size=3mm, below=of a8] (e) {};
+\foreach \a/\b in {s/a1,a1/a2,a2/a3,a3/a4,a4/a5,a5/a6,a6/d1,a7/d2,a8/e} \draw[flow] (\a) -- (\b);
+\draw[flow] (d1) -- node[note, left] {yes} (a7);
+\draw[flow] (d1) -- node[note, above] {no} (f);
+\draw[flow] (d2) -- node[note, left] {yes} (a8);
+\draw[flow] (d2.west) -- node[note, above, pos=0.5] {no} ([xshift=-5mm]a8.west |- d2.west) |- (a1.west);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------------
+\newcommand{\DiagSequence}{%
+\begin{tikzpicture}[ll/.style={draw=muted, dashed}, hd/.style={box, minimum width=2.0cm, text width=1.9cm}, msg/.style={flow}, rmsg/.style={dflow}, mt/.style={font=\sffamily\scriptsize, text=ink, above}]
+\foreach \x/\n/\t in {0/u/Reviewer,2.6/nb/Demo notebook,5.2/ck/Checkpoint store,7.8/m/Fusion model,10.4/v/Verifier} {
+  \node[hd] (\n) at (\x,0) {\t};
+  \draw[ll] (\n.south) -- (\x,-7.4);
+}
+\draw[msg] (2.6,-0.9) -- node[mt] {load fold checkpoint} (5.2,-0.9);
+\draw[rmsg] (5.2,-1.4) -- node[mt] {weights + SHA-256} (2.6,-1.4);
+\draw[msg] (2.6,-2.0) -- node[mt, pos=0.65] {predict 7 plane masks} (7.8,-2.0);
+\draw[rmsg] (7.8,-2.5) -- node[mt, pos=0.35] {scores[7][12]} (2.6,-2.5);
+\draw[msg] (2.6,-3.1) -- node[mt, pos=0.65] {Grad-CAM, 12 targets} (7.8,-3.1);
+\draw[rmsg] (7.8,-3.6) -- node[mt, pos=0.35] {24-slice maps} (2.6,-3.6);
+\draw[msg] (2.6,-4.2) -- node[mt, pos=0.8] {compare with saved OOF predictions} (10.4,-4.2);
+\draw[rmsg] (10.4,-4.7) -- node[mt, pos=0.8] {pass (21 replays, 36 scores)} (2.6,-4.7);
+\draw[msg] (2.6,-5.3) -- ++(0.6,0) -- ++(0,-0.4) node[note, right, pos=0.5] {export index.html} -- ++(-0.6,0);
+\draw[msg] (0,-6.4) -- node[mt] {select case, target, planes} (2.6,-6.4);
+\draw[rmsg] (2.6,-6.9) -- node[mt] {scores, $\Delta$, heatmap or warning} (0,-6.9);
+\node[note, fill=white, text width=6.5cm, anchor=west] at (3.4,-6.65) {Browser replays the verified predictions;\\no model runs in JavaScript.};
+\end{tikzpicture}}
