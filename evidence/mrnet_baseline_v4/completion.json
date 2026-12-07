@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "seeds": 3,
+  "folds": 3,
+  "plane_models_per_fold": 3,
+  "checkpoints_reloaded": 9,
+  "expert_evaluation_studies": 58,
+  "variants": [
+    "mrnet_logistic",
+    "mrnet_mean_probability",
+    "mrnet_sagittal_only",
+    "mrnet_coronal_only",
+    "mrnet_axial_only"
+  ],
+  "primary_variant": "mrnet_logistic",
+  "protocol_sha256": "7c19804227fecb52a1ef17472a48357553de12993df598493d6a2b0e52c05617",
+  "limits": [
+    "Architectural re-implementation on RSNA data; not a reproduction of published MRNet results.",
+    "Eight sampled slices per plane and four epochs; MRNet used full series and longer training.",
+    "Only 58 expert evaluation studies; study-disjoint, patient mapping unverified."
+  ]
+}

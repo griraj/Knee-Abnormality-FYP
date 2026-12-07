@@ -1,0 +1,26 @@
+{
+  "model": "MRNet-style: per-plane ImageNet AlexNet features, spatial GAP, max over slices, linear; per-target logistic regression over plane probabilities.",
+  "reference": "Bien et al., PLOS Medicine 15(11): e1002699, 2018",
+  "optimizer": "Adam lr=1e-05 weight_decay=0.01 (MRNet reference implementation)",
+  "fine_tuning": "Entire AlexNet feature extractor and classifier trained; separate model per plane.",
+  "deviations": [
+    "RSNA 12-target multi-label head per plane instead of one model per task.",
+    "Eight sampled slices per plane at 224 px; not full series at 256 px.",
+    "ImageNet normalization shared with other M3 arms; no augmentation.",
+    "Four fixed epochs with the project sampling schedule; not MRNet training length.",
+    "Logistic combiner fitted on outer-training expert studies (in-sample plane predictions)."
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 4,
+  "batch_size": 4,
+  "sampling": "Exact Version 10 per-fold sample schedules (2 expert + 2 weak per batch).",
+  "loss": "Masked per-study BCE; source weights 1/.25; training-expert-only pos_weight clipped [1,5].",
+  "selection": "Fixed final epoch; no held-out tuning.",
+  "evaluation": "58 expert studies, study-disjoint 3-fold OOF; patient mapping unverified.",
+  "image_identity_sha256": "e121e70b1d019a410ca401ad964fcab027cc12eccefd3c28d9afc02a3a91ddc7",
+  "sha256": "7c19804227fecb52a1ef17472a48357553de12993df598493d6a2b0e52c05617"
+}

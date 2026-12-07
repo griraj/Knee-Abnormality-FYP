@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "file_sha256": {
+    "completion.json": "88f47422384cf6f4a09137c79963d822ac3bfd971f69556d1b66c7faedaac873",
+    "protocol.json": "3295f889e6421819e10b0f81973a15b288468f8620a9fa1e7f4371e77a712461",
+    "seed_summary.csv": "750240835bc1bf26c157dae7708efdd5cec0d48d69de3ba005651fd1fd78e758",
+    "paired_primary_seed_intervals.csv": "6cbb41ec05a5347d8f187e8e0307183a53fd8dd21fe72bb6356e1cd4d6d1a54b",
+    "classwise_by_seed.csv": "a8124029d04d2e845a1867cd1fce6a899a23f18edebc401d302267896dc88ea9",
+    "efficiency_same_session.csv": "6c9f47da986f11811cf68802735c9d7f26c064d32283f41b3cb6da6800783627"
+  }
+}

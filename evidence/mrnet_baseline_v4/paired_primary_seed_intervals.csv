@@ -1,0 +1,3 @@
+contrast,primary_seed,macro_auc_delta,conditional_ci95_lower,conditional_ci95_upper,valid_draws,status,caveat
+mrnet_logistic_minus_resnet18_pretrained_frozen,42,0.0026054814552695094,-0.051855379641834794,0.06326122681532828,1000,"Prespecified; two contrasts, not multiplicity adjusted",Conditional on fitted OOF models; retraining dependence and patient clustering not captured.
+mrnet_logistic_minus_cnn_scratch,42,0.061786431468194514,-0.004151286157066367,0.12647799667339002,1000,"Prespecified; two contrasts, not multiplicity adjusted",Conditional on fitted OOF models; retraining dependence and patient clustering not captured.

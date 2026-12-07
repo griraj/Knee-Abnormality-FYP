@@ -1,0 +1,3 @@
+device,model,parameters,trainable_parameters,median_ms_batch1,p95_ms_batch1,note
+Tesla T4,mrnet_style_alexnet_x3,7418340,7418340,11.061587500535097,16.26913300005981,Logistic combiner (36 coefficients + 12 intercepts) runs on CPU and is excluded.
+Tesla T4,resnet18_pretrained_frozen_concat,11275660,99148,28.74967599973388,29.02399154986597,Timed in the same session for a like-for-like comparison.
