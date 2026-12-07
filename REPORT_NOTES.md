@@ -1,6 +1,6 @@
-# Module 1 M3 report notes
+# Module 1 report notes
 
-These notes summarize the completed exploratory experiments recorded in Module 1 through Version 18 (plane-level fusion added in Version 18). Integrate them into the university report template with the saved CSVs and figures. They do not establish that every criterion in an unseen M3 rubric has been met.
+These notes summarize the completed exploratory experiments recorded in Module 1 through Version 18 (plane-level fusion added in Version 18) and the MRNet-style baseline in notebook `m3-mrnet-baseline` Version 4. The final report (`1_Report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf` in the submission package) presents the same results in full.
 
 ## Dataset and target limitations
 
@@ -32,9 +32,15 @@ For primary seed 42, late-minus-concat AUROC was **-0.001120**, conditional 95% 
 
 The mean absolute attention gate was **0.412689**, so gates did not remain at zero; this alone does not establish useful or clinically meaningful cross-plane reasoning. Missing-plane results are saved in the scenario summary and are descriptive. All models were trained with complete planes. Only 58 expert studies support evaluation, and patient grouping remains unverified.
 
-## MRNet-style baseline (GPU run deferred to FYP-2)
+## MRNet-style baseline
 
-`mrnet_baseline` re-implements the MRNet architecture (Bien et al., 2018): per-plane ImageNet AlexNet, fully fine-tuned with Adam (lr 1e-5, weight decay 0.01), spatial average then max pooling over slices, and per-target logistic regression over the three plane probabilities, fitted on outer-training experts only. It uses this project's folds, sample schedules, masked loss, four epochs and seeds. Deviations: a 12-target head per plane, eight sampled 224-px slices, no augmentation. It is not a reproduction of the published MRNet results. For FYP-2: **fill from `m3_mrnet_baseline/seed_summary.csv`, `paired_primary_seed_intervals.csv`, `logistic_combiner_coefficients.csv` and `efficiency_same_session.csv` after the run.**
+`mrnet_baseline` re-implements the MRNet architecture (Bien et al., 2018): per-plane ImageNet AlexNet, fully fine-tuned with Adam (lr 1e-5, weight decay 0.01), spatial average then max pooling over slices, and per-target logistic regression over the three plane probabilities, fitted on outer-training experts only. It uses this project's folds, sample schedules, masked loss, four epochs and seeds. Deviations: a 12-target head per plane, eight sampled 224-px slices, no augmentation. It is not a reproduction of the published MRNet results.
+
+The run completed in Kaggle notebook `griraj/m3-mrnet-baseline` Version 4 (Tesla T4; 3 seeds x 3 folds x 3 plane models; all nine checkpoints replayed their held-out predictions; output audit PASS). An earlier attempt was cancelled after setup and saved no fits.
+
+Mean expert OOF macro AUROC was **0.572650** for the primary logistic combination (AP **0.454840**), **0.580470** for the mean of plane probabilities, and **0.555274 / 0.575364 / 0.547562** for sagittal, coronal and axial alone. Seed-42 paired differences: MRNet-style minus frozen ResNet18 **+0.002605**, conditional 95% interval **[-0.051855, 0.063261]**; MRNet-style minus compact CNN **+0.061786**, interval **[-0.004151, 0.126478]**. Neither establishes a difference.
+
+Same-session efficiency on a Tesla T4 (batch one): MRNet-style median **11.06 ms** (p95 16.27 ms), 7,418,340 parameters, all trainable; frozen ResNet18 median **28.75 ms** (p95 29.02 ms), 11,275,660 parameters, 99,148 trainable. MRNet-style is faster at inference and smaller in total; the selected design trains about 75 times fewer parameters. The 28.75 ms ResNet18 timing comes from a different session than the 22.96 ms in the efficiency section; compare only same-session timings. Aggregate CSVs are in `evidence/mrnet_baseline_v4/`.
 
 ## Research comparison
 
@@ -60,4 +66,4 @@ This is an offline replay interface generated from fresh verified checkpoint inf
 
 ## Recommended concluding claim
 
-Module 1 demonstrates a reproducible experimental pipeline for the available RSNA knee MRI labels, including matched model comparison, slice-level and plane-level fusion ablations (feature, late and cross-plane attention), attribution, missing-plane testing, efficiency measurements and an integrated research demonstration. The small expert cohort, unsupported secondary targets, weak-label uncertainty and lack of external validation limit the conclusions. The work does not demonstrate reliable superiority of ResNet18, attention-based slice or plane fusion, or late fusion and does not establish clinical suitability.
+Module 1 demonstrates a reproducible experimental pipeline for the available RSNA knee MRI labels, including matched model comparison, an MRNet-style baseline performing on par with the selected design, slice-level and plane-level fusion ablations (feature, late and cross-plane attention), attribution, missing-plane testing, efficiency measurements and an integrated research demonstration. The small expert cohort, unsupported secondary targets, weak-label uncertainty and lack of external validation limit the conclusions. The work does not demonstrate reliable superiority of ResNet18, attention-based slice or plane fusion, or late fusion and does not establish clinical suitability.

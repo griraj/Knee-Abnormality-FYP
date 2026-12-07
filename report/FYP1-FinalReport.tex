@@ -123,8 +123,9 @@ labels. We extracted gated weak labels from radiology reports for the remaining 
 compared a compact CNN with a frozen ImageNet ResNet18, and evaluated slice-level and
 plane-level fusion, Grad-CAM attribution, missing-plane behaviour and GPU efficiency under
 one controlled protocol. The selected design (frozen ResNet18, mean slice pooling,
-plane concatenation) reached a macro AUROC of 0.568. No alternative fusion was reliably
-better, and all results remain exploratory and non-clinical.
+plane concatenation) reached a macro AUROC of 0.568. A re-implemented MRNet-style baseline
+reached 0.573 under the same protocol. No alternative fusion or baseline was reliably better,
+and all results remain exploratory and non-clinical.
 
 \frontpage{Acknowledgments}
 We thank our supervisor, Dr.\ Labiba Fahad, for her guidance throughout FYP-1, and the
@@ -158,6 +159,11 @@ three-fold cross-validation. All scores were close to chance (macro AUROC about 
         concatenation, late fusion, cross-plane attention) were compared; none beat the
         simplest design reliably, so frozen ResNet18 with mean pooling and concatenation was
         selected.
+  \item An MRNet-style baseline (per-plane fine-tuned AlexNet, max over slices, logistic plane
+        combination) was trained on the same folds: macro AUROC 0.573, a seed-42 difference of
+        $+0.003$ from the selected model (95\% interval $[-0.052, 0.063]$). It is faster at
+        inference (11.1 vs 28.7~ms, same session) but trains 7.4 million parameters against
+        99,148.
   \item Work planned for later modules was completed early: Grad-CAM for 12 targets,
         missing-plane evaluation, GPU efficiency measurement (22.96~ms per study) and an
         interactive three-case demonstration driven by verified model inference.
@@ -165,11 +171,10 @@ three-fold cross-validation. All scores were close to chance (macro AUROC about 
         runs the tests on every push.
 \end{itemize}
 
-\textbf{Status and next steps.} Modules M1 to M3 are complete. The MRNet-style baseline is
-implemented and unit-tested; its GPU run is scheduled for FYP-2. Results remain exploratory
-because only 58 expert studies are available for evaluation. FYP-2 will add the MRNet-style
-baseline, class-imbalance methods, threshold-based metrics and an inference interface for new
-studies (Chapter~\ref{ch:conclusion}).
+\textbf{Status and next steps.} Modules M1 to M3 are complete, including the MRNet-style
+baseline run. Results remain exploratory because only 58 expert studies are available for
+evaluation. FYP-2 will add class-imbalance methods, threshold-based metrics and an inference
+interface for new studies (Chapter~\ref{ch:conclusion}).
 
 \tableofcontents
 \listoffigures
@@ -302,11 +307,13 @@ Slice pooling & Mean pooling & This project & \textbf{0.567} \\
  & Max pooling & MRNet~\cite{bien2018} & 0.523 \\\midrule
 Plane fusion & Feature concatenation & This project & \textbf{0.568} \\
  & Late fusion & MRNet~\cite{bien2018} & 0.579 \\
- & Cross-plane attention & CoPAS~\cite{qiu2024} & 0.556 \\\bottomrule
+ & Cross-plane attention & CoPAS~\cite{qiu2024} & 0.556 \\\midrule
+Whole system & MRNet-style baseline & MRNet~\cite{bien2018} & 0.573 \\\bottomrule
 \end{tabular}
 
 \smallskip\footnotesize No paired difference from this project's design was statistically reliable
-(late $-$ concat: $-0.001$, 95\% interval [$-0.046$, 0.043]; Section~\ref{sec:fusion}).
+(late $-$ concat: $-0.001$, 95\% interval [$-0.046$, 0.043]; MRNet-style $-$ selected: $+0.003$,
+[$-0.052$, 0.063]; Sections~\ref{sec:mrnet} and~\ref{sec:fusion}).
 \end{table}
 
 \section{Limitations and Gaps}
@@ -347,7 +354,7 @@ labels are scarce and many proposal targets are rare.
 \section{Business Opportunity}
 Musculoskeletal MRI volumes keep growing and reporting is time-consuming. A lightweight
 multi-plane model that flags possible secondary findings could, after proper validation,
-support second-reading or worklist prioritisation in radiology departments that cannot run
+support second reading or worklist prioritisation in radiology departments that cannot run
 heavy 3D models. The project does not claim commercial or clinical readiness; its
 contribution is a reproducible evaluation of which practical design choices actually help.
 
@@ -500,7 +507,7 @@ FR-11 & Extract and gate weak labels from reports & Done \\
 FR-12 & Compare backbones under a matched protocol & Done \\
 FR-13 & Measure latency, memory and parameters & Done (Tesla T4) \\
 FR-14 & Demonstrate held-out cases interactively & Done (offline page) \\
-FR-15 & Compare against an MRNet-style baseline & Implemented and unit-tested; GPU run in FYP-2 \\
+FR-15 & Compare against an MRNet-style baseline & Done (Tesla T4 run, 9 fits) \\
 FR-16 & Handle class imbalance beyond class weighting & Planned (FYP-2) \\
 FR-17 & Score a new, unseen study through an upload interface & Planned (FYP-2) \\
 \bottomrule
@@ -561,7 +568,7 @@ The proposal divided the project into six modules over two semesters
 Module & Status & Evidence \\
 \midrule
 M1 Literature review and problem formulation & Complete & Chapter~\ref{ch:research}; scope audit (Table~\ref{tab:scope}) \\
-M2 Data pipeline and baseline reproduction & Complete, except the MRNet-style GPU run & Pipeline, compact CNN baseline, weak labels; MRNet-style baseline implemented and tested, run scheduled for FYP-2 \\
+M2 Data pipeline and baseline reproduction & Complete & Pipeline, compact CNN baseline, weak labels; MRNet-style baseline run (Section~\ref{sec:mrnet}) \\
 M3 Fusion architecture development & Complete & Slice- and plane-level fusion ablations (Section~\ref{sec:fusion}) \\
 M4 Multi-label training and class imbalance & Started & Masked 12-label training and class weights; further methods in FYP-2 \\
 M5 Explainability and evaluation & Largely complete (early) & Grad-CAM, efficiency, class-wise metrics \\
@@ -575,10 +582,10 @@ M6 Integration, robustness, final report & Partly complete (early) & Missing-pla
 compact CNN with single-plane and fused variants, three-fold evaluation (Chapter~\ref{ch:it1}).
 
 \textbf{Iteration 2 (mid to final evaluation):} weak labels, matched backbone comparison,
-slice- and plane-level fusion, explainability, robustness, efficiency, demonstration, tests
-and CI (Chapter~\ref{ch:it2}).
+slice- and plane-level fusion, the MRNet-style baseline, explainability, robustness,
+efficiency, demonstration, tests and CI (Chapter~\ref{ch:it2}).
 
-\textbf{FYP-2 iterations:} MRNet-style baseline run, class-imbalance methods, threshold-based
+\textbf{FYP-2 iterations:} class-imbalance methods, threshold-based
 metrics, inference interface for new studies, final integration and evaluation
 (Chapter~\ref{ch:conclusion}).
 
@@ -608,9 +615,9 @@ A5 & Mid evaluation: supervisor satisfied & Done & No carried action \\
 
 \section{Deviations and Recovery}
 \begin{itemize}
-  \item \textbf{MRNet-style baseline (M2).} The architecture, training and evaluation code and six
-        unit tests are complete and a synthetic end-to-end run passed, but the GPU run did not
-        fit before submission. It is rescheduled as the first FYP-2 evaluation task.
+  \item \textbf{MRNet-style baseline (M2).} The first GPU attempt was cancelled after setup; it
+        was rerun as Kaggle notebook \texttt{m3-mrnet-baseline} Version~4 and completed, so M2
+        finished late but within FYP-1.
   \item \textbf{Scope of secondary targets.} PCL, LCL, fat-pad and plica labels are absent from
         the dataset. A request for a dataset that covers them was drafted; further acquisition
         is paused pending the supervisor's decision.
@@ -825,10 +832,55 @@ re-implemented on the RSNA protocol (\texttt{mrnet\_baseline}): a separate Image
 AlexNet~\cite{krizhevsky2012} per plane, fine-tuned end to end; spatial average then max pooling
 over slices; per-target logistic regression over the three plane probabilities, fitted on
 outer-training experts only; Adam with learning rate $10^{-5}$ and weight decay $0.01$. It uses
-this project's folds, schedules, masked loss and evaluation. The implementation passes six unit
-tests and a synthetic end-to-end run with checkpoint replay and resumption. The full GPU run did
-not fit before this submission and is the first evaluation task of FYP-2; no MRNet-style score
-is therefore reported here.
+this project's folds, schedules, masked loss, four epochs, seeds and evaluation. Deviations from
+the published MRNet are one 12-target head per plane, eight sampled 224-pixel slices per plane
+and no augmentation, so this is a re-implementation of the architecture, not a reproduction of
+the published results. The implementation passes six unit tests. The full run (3 seeds
+$\times$ 3 folds $\times$ 3 plane models) completed on a Tesla T4 in about 90 minutes as
+Kaggle notebook \texttt{m3-mrnet-baseline} Version~4; all nine checkpoints reproduced their
+held-out predictions and the output audit passed.
+
+\begin{table}[htbp]\centering\small
+\caption{MRNet-style baseline, expert out-of-fold results (58 studies, mean of three seeds)}\label{tab:mrnet}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Variant & Macro AUROC & Macro AP \\
+\midrule
+Logistic plane combination (primary) & 0.573 & 0.455 \\
+Mean of plane probabilities & 0.580 & 0.455 \\
+Sagittal only & 0.555 & 0.437 \\
+Coronal only & 0.575 & 0.462 \\
+Axial only & 0.548 & 0.421 \\
+\midrule
+Selected design: frozen ResNet18, mean pooling, concat & 0.568 & 0.435 \\
+Compact CNN & 0.501 & 0.377 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prespecified seed-42 paired differences were $+0.003$ against the selected frozen ResNet18
+(95\% interval from $-0.052$ to $0.063$) and $+0.062$ against the compact CNN (from $-0.004$ to
+$0.126$). Both intervals include zero, so the MRNet-style baseline is neither reliably better nor reliably
+worse than the selected design.
+
+\begin{table}[htbp]\centering\small
+\caption{MRNet-style baseline and selected model timed in the same session (Tesla T4, batch size 1)}\label{tab:mrneteff}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Parameters & Trainable & Median & p95 \\
+\midrule
+MRNet-style (3 $\times$ AlexNet) & 7,418,340 & 7,418,340 & 11.06 ms & 16.27 ms \\
+Frozen ResNet18 (selected) & 11,275,660 & 99,148 & 28.75 ms & 29.02 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The MRNet-style model is about 2.6 times faster at inference and smaller in total, because
+AlexNet is shallower than ResNet18. The selected design's efficiency advantage is therefore in
+training: it updates about 75 times fewer parameters, and its frozen slice features can be
+computed once and reused across experiments. The ResNet18 latency here (28.75~ms) differs from
+Table~\ref{tab:eff} (22.96~ms) because it comes from a different session; only same-session
+timings are compared.
 
 \section{Fusion Architecture Development}\label{sec:fusion}
 \subsection{Slice-level fusion}
@@ -962,7 +1014,7 @@ T-19 & Grad-CAM on 3 cases $\times$ 12 targets & Finite, bounded, repeatable & P
 T-20 & Seven plane-availability masks & Defined scores for each & Passed \\
 T-21 & Efficiency replay of saved checkpoints & Same predictions while timing & Passed, 360 timings \\
 T-22 & Saved outputs vs recorded SHA-256 & All match & Passed (release audit) \\
-T-23 & MRNet-style model on synthetic data & Tests pass; replay and resume identical & Passed; GPU run in FYP-2 \\
+T-23 & MRNet-style model: synthetic run, then full GPU run & Tests pass; 9 checkpoints replay held-out predictions & Passed (Version 4 audit PASS) \\
 T-24 & Edge case: an expert study missing a plane & Fails instead of changing the cohort & Passed (unit test) \\
 \bottomrule
 \end{longtable}
@@ -1098,7 +1150,8 @@ the tests and the demonstration page.
 \section{Running Experiments and Tests}
 \begin{itemize}
   \item Follow \texttt{README.md} for the execution order: preparation, expanded training,
-        slice fusion, plane fusion, then Grad-CAM, missing planes, efficiency and demonstration.
+        slice fusion, plane fusion, the MRNet-style baseline (GPU, about 90 minutes plus setup),
+        then Grad-CAM, missing planes, efficiency and demonstration.
         Each notebook ends with a verification cell that must pass.
   \item Local tests (from the project folder):\\
         \texttt{python -m unittest test\_report\_labels}\\
@@ -1122,15 +1175,18 @@ on training experts enlarged the training signal without touching the evaluation
 frozen ImageNet ResNet18 consistently scored above a compact CNN, but the advantage is not
 statistically established. Neither attention-based slice pooling nor late or cross-plane
 attention fusion reliably beat mean pooling with concatenation, which was selected as the
-simplest adequate design; late fusion degraded least when planes were missing. Explainability,
+simplest adequate design. A re-implemented MRNet-style baseline performed on par (0.573 against
+0.568) and ran faster at inference, while the selected design trains far fewer parameters;
+late fusion degraded least when planes were missing. Explainability,
 robustness and efficiency analyses were completed ahead of plan. These conclusions are limited
 by the 58-study expert cohort, unsupported secondary targets and the absence of external
 validation; they do not establish clinical usefulness.
 
 \section{FYP-2 Evaluation Plan}
 \begin{itemize}
-  \item \textbf{Baseline:} run the MRNet-style baseline on the same folds and report its macro
-        AUROC and AP, paired differences against the selected model and same-session latency.
+  \item \textbf{Baselines:} keep the compact CNN and MRNet-style baseline (macro AUROC 0.501 and
+        0.573) as fixed references, and report every new variant against them with paired
+        study-level intervals on the same folds.
   \item \textbf{Metrics:} macro and per-class AUROC and AP with paired study-level intervals; add
         sensitivity, specificity and F1 at thresholds fixed on training data only.
   \item \textbf{Class imbalance (M4):} compare class weighting with focal loss and balanced
@@ -1201,7 +1257,7 @@ PyTorch, scikit-learn, NumPy, pandas, pydicom, matplotlib & Training, metrics, d
 \addlinespace
 Kaggle notebooks (Tesla T4) & Execution environment & Support & Experiment design, versioned artifacts, resumable checkpoints & Saved versions with outputs; checkpoint replays \\
 \addlinespace
-Claude Code (Anthropic) & Drafting and reviewing code for the plane-fusion ablation, the MRNet-style baseline, their tests and the CI workflow; drafting report text, diagrams and slides & Core-assist & The group set the research questions, fusion variants, baseline choice and protocol, ran all experiments on Kaggle, reviewed and accepted the code and results & Unit tests; full Kaggle runs with verification cells; concat control reproduced the earlier run within $3\times10^{-8}$; every number traced to saved outputs \\
+Claude Code (Anthropic) & Drafting and reviewing code for the plane-fusion ablation, the MRNet-style baseline, their tests and the CI workflow; submitting the MRNet-style Kaggle run (Version 4) through the Kaggle CLI on the team's account and summarising its saved outputs; drafting report text, diagrams, slides and the poster & Core-assist & The group set the research questions, fusion variants, baseline choice and protocol, ran the other experiments on Kaggle, and reviewed and accepted the code and results & Unit tests; full Kaggle runs with verification cells; concat control reproduced the earlier run within $3\times10^{-8}$; every number traced to saved outputs \\
 \addlinespace
 OpenAI Codex & \pending{which modules or notebooks} & \pending{Support or Core-assist} & \pending{what the group designed, reviewed and changed} & Unit tests, Kaggle verification cells, results traced to saved outputs \\
 \addlinespace

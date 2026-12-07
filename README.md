@@ -1,6 +1,6 @@
 # Module 1 M3 reproducibility guide
 
-This folder contains the runnable extensions for the completed Module 1 experiments and demonstration. The executed evidence is in the private [Module 1 Kaggle notebook](https://www.kaggle.com/code/griraj/module-1), through Version 15. Portable notebooks contain source and verified result summaries; they are not substitutes for the executed notebook outputs.
+This folder contains the runnable extensions for the completed Module 1 experiments and demonstration. The executed evidence is in the private [Module 1 Kaggle notebook](https://www.kaggle.com/code/griraj/module-1), through Version 18 (the version cited in the report); an executed copy of the latest saved version (Version 19) is in [evidence/](./evidence/). Portable notebooks contain source and verified result summaries; they are not substitutes for the executed notebook outputs.
 
 ## Project scope
 
@@ -13,8 +13,8 @@ Only 58 studies have expert labels. The 4,349 other studies supplied report-deri
 - [expanded_training.ipynb](./expanded_training.ipynb): matched CNN and frozen pretrained ResNet18 training on expert plus gated weak labels; final class-wise results and paired uncertainty audit.
 - [fusion_and_research.ipynb](./fusion_and_research.ipynb): matched mean, max and gated-attention ablation; contextual comparison with MRNet, CoPAS, KAMRNet and gated MIL.
 - [plane_fusion.ipynb](./plane_fusion.ipynb): completed and saved in Kaggle Version 18. Plane-level fusion ablation completing the slide-17 M3 plan (feature-level concat vs late fusion vs cross-plane attention), with all seven missing-plane masks per strategy. Source: [plane_fusion.py](./plane_fusion.py); local tests: `test_plane_fusion`.
-- [mrnet_baseline.ipynb](./mrnet_baseline.ipynb): **implemented and unit-tested; GPU run deferred to FYP-2.** MRNet-style baseline (per-plane fine-tuned AlexNet, max over slices, logistic plane combination) on the project's folds and schedules; closes the slide-17 M2 baseline item as an architectural re-implementation. Includes the setup cell. Source: [mrnet_baseline.py](./mrnet_baseline.py); local tests: `test_mrnet_baseline`.
-- [report/FYP1-FinalReport.tex](./report/FYP1-FinalReport.tex), [report/diagrams.tex](./report/diagrams.tex) and [report/references.bib](./report/references.bib): final report sources (XeLaTeX); built PDF [report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf](./report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf).
+- [mrnet_baseline.ipynb](./mrnet_baseline.ipynb): **completed** in the private Kaggle notebook [m3-mrnet-baseline](https://www.kaggle.com/code/griraj/m3-mrnet-baseline), Version 4 (Tesla T4, about 90 minutes after setup; output audit PASS). MRNet-style baseline (per-plane fine-tuned AlexNet, max over slices, logistic plane combination) on the project's folds and schedules; closes the slide-17 M2 baseline item as an architectural re-implementation. Includes the setup cell. Aggregate results are copied to [evidence/mrnet_baseline_v4/](./evidence/mrnet_baseline_v4/). Source: [mrnet_baseline.py](./mrnet_baseline.py); local tests: `test_mrnet_baseline`.
+- [report/FYP1-FinalReport.tex](./report/FYP1-FinalReport.tex), [report/diagrams.tex](./report/diagrams.tex) and [report/references.bib](./report/references.bib): final report LaTeX sources; the final PDF, presentation and poster are in [1_Report](../1_Report/) of the submission package.
 - [gradcam.ipynb](./gradcam.ipynb): regenerate 36 target-specific attribution grids on three held-out cases, with image-path checkpoint checks.
 - [missing_planes.ipynb](./missing_planes.ipynb): evaluate seven plane-availability scenarios over 58 expert studies and three seeds.
 - [efficiency.ipynb](./efficiency.ipynb): matched CNN/ResNet18 inference latency, model size, parameter count and GPU allocator memory measurements.
@@ -22,7 +22,6 @@ Only 58 studies have expert labels. The 4,349 other studies supplied report-deri
 - [verify_outputs.py](./verify_outputs.py): standalone output integrity checks. These checks are now included as the final cell of each post-training notebook.
 - [release_audit.py](./release_audit.py): verify and consolidate saved execution evidence without retraining.
 - [REPORT_NOTES.md](./REPORT_NOTES.md): results and interpretation for incorporation into the university report.
-- [SUBMISSION_CHECKLIST.md](./SUBMISSION_CHECKLIST.md): deliverables and remaining academic decisions.
 
 The unprefixed original pipeline scripts and the older downloaded Module 1 notebook are historical material and are excluded from this code archive. That downloaded notebook predates the later M3 extensions. Older extension narratives describe their stage at the time; use this guide and the latest saved outputs for current status. The earlier combined Grad-CAM/missing-plane notebook is superseded by the separate notebooks above.
 

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FYP Poster F26-187 KneeMRI-AI (FYP-1 Final)</title>
+<!-- Source of the FYP-1 final poster. 22.5 x 34.5 in portrait (2160 x 3312 CSS px).
+     Render: open in Chrome and print to PDF at 22.5 x 34.5 in with backgrounds,
+     or use render_poster.py (Playwright). Images are in ./img. -->
+<style>
+  @page { size: 22.5in 34.5in; margin: 0; }
+  :root { --bg:#F1EDE4; --ink:#141414; --acc:#E8532E; --mut:#6B6660; --card:#FBF9F4; --line:#CFC8BC; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2160px; height: 3312px; }
+  body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; position: relative; overflow: hidden; }
+  .pad { padding: 0 96px; }
+  .acc { color: var(--acc); }
+  .mut { color: var(--mut); }
+
+  /* header */
+  .top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; padding: 60px 96px 0; height: 960px; }
+  .kicker { font: 700 30px "Segoe UI", Arial; letter-spacing: 6px; display: flex; justify-content: space-between; grid-column: 1 / 3; }
+  .brand { display: flex; align-items: center; gap: 34px; margin-top: 10px; }
+  .cube { width: 140px; height: 140px; background: var(--ink); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); position: relative; }
+  .cube::after { content: ""; position: absolute; left: 22%; top: 30%; width: 56%; height: 22%; background: var(--acc); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .brand h1 { font: 900 180px/1 "Segoe UI Black", "Arial Black", sans-serif; letter-spacing: -8px; }
+  .title { font: 800 68px/1.1 "Segoe UI", Arial; letter-spacing: -1.5px; margin-top: 24px; }
+  .obj { border-left: 10px solid var(--acc); padding: 6px 0 6px 34px; margin-top: 30px; }
+  .obj small { font: 700 24px "Segoe UI"; letter-spacing: 4px; color: var(--acc); display: block; margin-bottom: 8px; }
+  .obj p { font: 400 38px/1.32 "Segoe UI"; }
+  .right { display: flex; flex-direction: column; align-items: center; }
+  .right img { width: 440px; height: auto; margin-top: 10px; }
+  .goals { width: 100%; background: var(--ink); color: #fff; padding: 26px 36px; margin-top: 12px; }
+  .goals h3 { font: 800 30px "Segoe UI"; letter-spacing: 6px; color: var(--acc); margin-bottom: 16px; }
+  .goals li { font: 500 32px/1.35 "Segoe UI"; list-style: none; padding-left: 36px; position: relative; margin: 6px 0; }
+  .goals li::before { content: ""; position: absolute; left: 0; top: 17px; width: 16px; height: 16px; background: var(--acc); }
+
+  /* section headers */
+  .sh { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+  .sh b { background: var(--acc); color: #fff; font: 800 34px "Segoe UI"; padding: 2px 14px; }
+  .sh span { font: 800 42px "Segoe UI"; letter-spacing: 9px; }
+  .sh i { flex: 1; height: 3px; background: var(--line); }
+
+  .mid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 0 96px; margin-top: 20px; }
+  section { margin-bottom: 36px; }
+
+  /* problem */
+  .big { font: 900 140px/0.95 "Segoe UI Black", "Arial Black"; color: var(--acc); letter-spacing: -6px; }
+  .bigsub { font: 600 36px "Segoe UI"; margin: 10px 0 18px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border-top: 8px solid var(--ink); padding: 24px 22px; font: 600 30px/1.25 "Segoe UI"; min-height: 0; padding: 18px 20px; }
+  .card em { display: block; font: 900 42px "Segoe UI Black", "Arial Black"; color: var(--acc); font-style: normal; margin-bottom: 8px; }
+
+  /* architecture */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tile { background: var(--card); border-top: 8px solid var(--acc); padding: 14px; text-align: center; }
+  .tile b { font: 800 28px "Segoe UI"; letter-spacing: 4px; display: block; text-align: left; margin-bottom: 10px; }
+  .tile img { width: 100%; height: 175px; object-fit: cover; display: block; }
+  .flow { margin-top: 8px; display: flex; flex-direction: column; gap: 10px; }
+  .step { border: 4px solid var(--ink); background: var(--card); padding: 10px 24px; font: 700 33px "Segoe UI"; display: flex; justify-content: space-between; align-items: center; }
+  .step span { font: 500 28px "Segoe UI"; color: var(--mut); }
+  .step.out { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .step.out span { color: #fff; opacity: .9; }
+  .arrow { text-align: center; color: var(--acc); font: 900 34px/0.6 "Segoe UI"; }
+  .weak { margin-top: 16px; background: var(--ink); color: #fff; padding: 16px 24px; font: 500 28px/1.32 "Segoe UI"; }
+  .weak b { color: var(--acc); }
+
+  /* results */
+  .cap { font: 700 26px "Segoe UI"; letter-spacing: 4px; color: var(--mut); margin: -10px 0 22px; }
+  .bars { position: relative; }
+  .bar { display: grid; grid-template-columns: 470px 1fr 110px; align-items: center; gap: 18px; margin: 14px 0; font: 600 33px "Segoe UI"; }
+  .bar .tr { height: 46px; background: #E3DDD2; position: relative; }
+  .bar .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); }
+  .bar.us .tr i { background: var(--acc); }
+  .bar.us { color: var(--acc); font-weight: 800; }
+  .bar .v { font: 800 38px "Segoe UI"; text-align: right; }
+  .chance { position: absolute; top: -8px; bottom: -8px; width: 4px; background: var(--acc); opacity: .55; }
+  .axis { display: grid; grid-template-columns: 470px 1fr 110px; gap: 18px; font: 500 24px "Segoe UI"; color: var(--mut); }
+  .axis div:nth-child(2) { display: flex; justify-content: space-between; }
+  .note { margin-top: 22px; font: 600 31px/1.35 "Segoe UI"; color: var(--acc); }
+
+  /* iterations */
+  .it { border-bottom: 3px solid var(--line); padding: 18px 0 22px; }
+  .it h4 { font: 800 44px "Segoe UI"; display: flex; align-items: center; gap: 18px; }
+  .tag { font: 800 24px "Segoe UI"; letter-spacing: 3px; padding: 4px 12px; border: 3px solid var(--ink); }
+  .tag.done { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .it ul { margin: 12px 0 0 6px; }
+  .it li { list-style: none; font: 500 33px/1.4 "Segoe UI"; padding-left: 32px; position: relative; }
+  .it li::before { content: ""; position: absolute; left: 0; top: 18px; width: 13px; height: 13px; background: var(--acc); }
+
+  /* explain/robust/cost */
+  .gc { background: var(--card); padding: 18px; }
+  .gc img { width: 100%; display: block; }
+  .gc p { font: 500 24px "Segoe UI"; color: var(--mut); margin-top: 8px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  .stat { background: var(--card); padding: 16px 22px; }
+  .stat b { font: 900 52px/1 "Segoe UI Black", "Arial Black"; display: block; }
+  .stat span { font: 500 28px/1.3 "Segoe UI"; color: var(--mut); }
+
+  /* bottom band */
+  .bottom { position: absolute; left: 0; right: 0; bottom: 310px; padding: 0 96px; }
+  .tl { position: relative; height: 150px; margin: 10px 0 10px; }
+  .tl .ln { position: absolute; left: 0; right: 0; top: 40px; height: 14px; background: #DDD6CA; }
+  .tl .dn { position: absolute; left: 0; top: 40px; height: 14px; background: var(--acc); width: 50%; }
+  .tl .m { position: absolute; top: 0; transform: translateX(-50%); text-align: center; width: 440px; }
+  .tl .m i { display: block; width: 6px; height: 70px; background: var(--ink); margin: 12px auto 8px; }
+  .tl .m b { font: 800 34px "Segoe UI"; display: block; }
+  .tl .m span { font: 500 26px "Segoe UI"; color: var(--mut); }
+  .tl .m.now b { color: var(--acc); }
+  .tl .m.now::before { content: "NOW"; position: absolute; top: -34px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 22px "Segoe UI"; letter-spacing: 3px; padding: 2px 10px; }
+  .row2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 80px; margin-top: 40px; }
+  .del { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; }
+  .del div { font: 600 31px/1.3 "Segoe UI"; padding-left: 40px; position: relative; }
+  .del div::before { content: "\2713"; position: absolute; left: 0; color: var(--acc); font-weight: 900; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+  .chips span { border: 4px solid var(--ink); background: var(--card); font: 700 30px "Segoe UI"; padding: 8px 18px; }
+
+  /* footer */
+  footer { position: absolute; left: 0; right: 0; bottom: 0; height: 270px; background: var(--acc); color: #fff; display: grid; grid-template-columns: 1fr 230px 1fr; align-items: center; padding: 0 96px; }
+  footer small { font: 700 26px "Segoe UI"; letter-spacing: 5px; display: block; margin-bottom: 10px; }
+  footer .t div { font: 800 40px/1.3 "Segoe UI"; }
+  footer .t span { font: 500 30px "Segoe UI"; }
+  footer img { width: 200px; height: 200px; justify-self: center; }
+  footer .s { text-align: right; }
+  footer .s div { font: 800 56px "Segoe UI"; letter-spacing: 1px; }
+  footer .s p { font: 700 30px "Segoe UI"; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="kicker"><span>FYP-1 FINAL · F26-187</span><span>FAST NUCES · ISLAMABAD CAMPUS</span></div>
+  <div>
+    <div class="brand"><div class="cube"></div><h1>Knee-<span class="acc">MRI</span></h1></div>
+    <div class="title">Deep Learning System for <span class="acc">Difficult</span> Secondary Knee MRI Abnormality Detection</div>
+    <div class="obj"><small>OBJECTIVE</small><p>Score 12 knee MRI abnormalities from sagittal, coronal and axial views with one lightweight 2D model, and test fairly whether it matches heavier designs.</p></div>
+  </div>
+  <div class="right">
+    <img src="img/planes.png" alt="Three MRI planes">
+    <div class="goals"><h3>PROJECT GOALS</h3><ul>
+      <li>Use all three planes, not one view</li>
+      <li>Stay far cheaper than 3D models</li>
+      <li>Explain where the model looks</li>
+      <li>Compare every design on one protocol</li></ul></div>
+  </div>
+</div>
+
+<div class="mid">
+  <div>
+    <section>
+      <div class="sh"><b>01</b><span>PROBLEM</span><i></i></div>
+      <div class="big">58/4,407</div>
+      <div class="bigsub">RSNA studies carry all 12 expert labels</div>
+      <div class="cards">
+        <div class="card"><em>1 view</em>Small findings may show in one plane only</div>
+        <div class="card"><em>3D</em>Strong 3D models are heavy to train and run</div>
+        <div class="card"><em>? &ne; 0</em>A missing label never means healthy</div>
+      </div>
+    </section>
+    <section>
+      <div class="sh"><b>02</b><span>ARCHITECTURE</span><i></i></div>
+      <div class="tiles">
+        <div class="tile"><b>SAGITTAL</b><img src="img/sagittal.png" alt=""></div>
+        <div class="tile"><b>CORONAL</b><img src="img/coronal.png" alt=""></div>
+        <div class="tile"><b>AXIAL</b><img src="img/axial.png" alt=""></div>
+      </div>
+      <div class="flow">
+        <div class="arrow">&#9660;</div>
+        <div class="step">8 slices per plane <span>224 &times; 224 px</span></div>
+        <div class="step">Frozen ResNet18 <span>ImageNet, per slice</span></div>
+        <div class="step">Mean-pool slices, join 3 planes <span>1536-d</span></div>
+        <div class="step out">12 abnormality scores <span>99,148 trainable params</span></div>
+      </div>
+      <div class="weak"><b>Weak labels.</b> A local LLM read 4,349 reports; a label type is used only if a Wilson bound on training experts trusts it. Unknown labels add no loss.</div>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <div class="sh"><b>03</b><span>RESULTS</span><i></i></div>
+      <div class="cap">MACRO AUROC · 58 EXPERT STUDIES · MEAN OF 3 SEEDS</div>
+      <div class="bars" id="bars"></div>
+      <div class="axis"><div></div><div><span>0.45</span><span>0.50 chance</span><span>0.55</span><span>0.60</span></div><div></div></div>
+      <div class="note">Every paired 95% interval includes zero: 58 expert studies are too few to rank models, so we kept the simplest design.</div>
+    </section>
+    <section>
+      <div class="sh"><b>04</b><span>EXPLAIN · ROBUST · COST</span><i></i></div>
+      <div class="gc"><img src="img/gradcam_axial.png" alt="Grad-CAM axial slices"><p>Grad-CAM, held-out case 2, medial meniscus, 8 axial slices: model attribution, not lesion localisation.</p></div>
+      <div class="stats">
+        <div class="stat"><b>23 ms</b><span>per study on a T4 GPU, 178 MiB</span></div>
+        <div class="stat"><b>&minus;0.01 to &minus;0.03</b><span>AUROC when one plane is missing</span></div>
+        <div class="stat"><b>75&times;</b><span>fewer trained params than MRNet-style</span></div>
+        <div class="stat"><b>25 + CI</b><span>unit tests on every GitHub push</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="sh"><b>05</b><span>PROJECT PLAN</span><i></i></div>
+  <div class="tl">
+    <div class="ln"></div><div class="dn"></div>
+    <div class="m" style="left:8%"><i></i><b>M0</b><span>Proposal &amp; scope</span></div>
+    <div class="m" style="left:26%"><i></i><b>M2</b><span>Pipeline &amp; CNN baseline</span></div>
+    <div class="m now" style="left:50%"><i></i><b>M4.5 · FYP-1 final</b><span>Fusion, MRNet-style, Grad-CAM</span></div>
+    <div class="m" style="left:74%"><i></i><b>M6.5</b><span>Imbalance &amp; robustness</span></div>
+    <div class="m" style="left:92%"><i></i><b>M9</b><span>Inference app &amp; defense</span></div>
+  </div>
+  <div class="row2">
+    <div>
+      <div class="sh"><b>06</b><span>FYP-1 DELIVERABLES</span><i></i></div>
+      <div class="del">
+        <div>Kaggle pipeline, 3 planes</div><div>Weak-label extraction</div>
+        <div>Backbone &amp; fusion ablations</div><div>MRNet-style baseline</div>
+        <div>Grad-CAM, 12 targets</div><div>Missing-plane &amp; efficiency tests</div>
+        <div>Interactive demo</div><div>Report, tests &amp; CI</div>
+      </div>
+    </div>
+    <div>
+      <div class="sh"><b>07</b><span>TOOLS</span><i></i></div>
+      <div class="chips"><span>Python</span><span>PyTorch</span><span>torchvision</span><span>pydicom</span><span>scikit-learn</span><span>pandas</span><span>Kaggle T4</span><span>GitHub Actions</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="t"><small>TEAM</small>
+    <div>Awais Basheer <span>23I-0506</span></div>
+    <div>Gri Raj <span>23I-0601</span></div>
+    <div>Sardar Muneeb ur Rehman <span>23I-6076</span></div></div>
+  <img src="img/nu_logo.png" alt="FAST NUCES">
+  <div class="s"><small>SUPERVISOR</small><div>Dr. Labiba Fahad</div><p>Research prototype · not for clinical use</p></div>
+</footer>
+
+<script>
+  // Macro AUROC, mean of 3 seeds, 58 expert studies (report Tables 2.2, 7.1, 7.2).
+  const rows = [
+    ['Compact CNN', 0.501, 0],
+    ['Cross-plane attn (CoPAS idea)', 0.556, 0],
+    ['Ours: ResNet18 + concat', 0.568, 1],
+    ['MRNet-style baseline', 0.573, 0],
+    ['Late fusion (MRNet idea)', 0.579, 0],
+  ];
+  const lo = 0.45, hi = 0.60, pct = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+  document.getElementById('bars').innerHTML = rows.map(([n, v, us]) =>
+    `<div class="bar${us ? ' us' : ''}"><span>${n}</span><div class="tr"><i style="width:${pct(v)}"></i><div class="chance" style="left:${pct(0.5)}"></div></div><span class="v">${v.toFixed(3)}</span></div>`).join('');
+</script>
+</body>
+</html>

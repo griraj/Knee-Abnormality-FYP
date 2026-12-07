@@ -1,38 +1,44 @@
 FYP-1 FINAL SUBMISSION - F26-187-KneeMRI-AI
 Difficult Secondary Knee MRI Abnormality Detection
+Awais Basheer (23I-0506), Gri Raj (23I-0601), Sardar Muneeb ur Rehman (23I-6076)
+Supervisor: Dr. Labiba Fahad
 
-Deliverables
-  report/FYP1-FinalReport-F26-187-KneeMRI-AI.pdf        final report (Forms 10 and 13 in Appendices A and B)
-  report/FYP1-FinalPresentation-F26-187-KneeMRI-AI.pptx presentation, 12 slides with speaker notes
-  report/FYPPoster-F26-187-KneeMRI.pdf                  poster
-  report/FYP1-FinalReport.tex, diagrams.tex, references.bib, figures/   report sources (XeLaTeX)
+Arranged as the four final deliverables of the FYP handbook.
 
-Code and tests
-  *.py / *.ipynb      pipeline, experiments, Grad-CAM, missing planes, efficiency, demo
-  test_*.py              25 unit tests:  python -m unittest test_report_labels
-                            test_expanded_dataset test_expanded_comparison
-                            test_plane_fusion test_mrnet_baseline
-  .github/workflows/tests.yml   CI: syntax check, unit tests, manifest hash check on every push
-  SOURCE_MANIFEST.json      SHA-256 hashes of the curated code and report sources
+1_Report/
+  FYP1-FinalReport-F26-187-KneeMRI-AI.pdf          final report (Form 10: Appendix A, Form 13: Appendix B)
+  FYP1-FinalPresentation-F26-187-KneeMRI-AI.pptx   presentation, 18 slides with speaker notes
+  FYP1-Final-Evaluation-slides.html                the same slides with animations (open in a browser;
+                                                   arrow keys move, N shows speaker notes)
+  FYPPoster-F26-187-KneeMRI.pdf                    poster, 22.5 x 34.5 in portrait (print-ready)
+  FYPPoster-F26-187-KneeMRI.jpg                    poster as JPEG
+  poster_source/                                   poster source (poster.html + img/); open in Chrome
+                                                   and print to PDF at 22.5 x 34.5 in with backgrounds
 
-Read next
-  1. README.md                execution order and private Kaggle inputs
-  2. REPORT_NOTES.md          results and scientific limitations
-  3. SUBMISSION_CHECKLIST.md  remaining submission actions
+2_Reference/
+  REFERENCES.md      articles, dataset and tool information
+  references.bib     the report bibliography
 
-Evidence
-  Saved notebook: Module 1, Version 19 (plane-level fusion)
-  https://www.kaggle.com/code/griraj/module-1
-  Executed copy with outputs: evidence/module-1_version19_executed.ipynb
-  release.ipynb verifies saved evidence without retraining.
-  Private checkpoints and expert MRI cache (owner must grant access):
-  https://www.kaggle.com/datasets/griraj/module-1-m3-version-11-private-artifacts
+3_Code/              complete source code (also at https://github.com/griraj/Knee-Abnormality-FYP)
+  README.md          execution order and private Kaggle inputs
+  REPORT_NOTES.md    results and scientific limitations
+  *.py, *.ipynb      pipeline, experiments, Grad-CAM, missing planes, efficiency, demonstration
+  test_*.py          25 unit tests
+  .github/workflows/tests.yml   CI: syntax check, unit tests and manifest hash check on every push
+  SOURCE_MANIFEST.json          SHA-256 hashes of the curated sources
+  report/            LaTeX sources and figures of the report
+  evidence/          executed copy of the Kaggle notebook with outputs; mrnet_baseline_v4/ holds the
+                     aggregate results of the MRNet-style baseline run
 
-Demo
-  Open m3_integrated_demo/index.html from the Version 19 outputs in a browser
-  (report Chapter 9). It replays predictions from verified checkpoint inference.
+4_Demonstration/
+  README.md          software and hardware requirements and the steps to run the demonstration
+  demo_video.mp4     recording of the working demonstration
 
-Notes
-  The MRNet-style baseline is implemented and unit-tested; its GPU run is
-  deferred to FYP-2. Only 58 studies have expert labels; weak labels are not
-  expert ground truth. No MRI data, reports, identifiers or credentials are included.
+Kaggle evidence: https://www.kaggle.com/code/griraj/module-1 . The results in the report come from
+Module 1 Version 18; 3_Code/evidence/module-1_version19_executed.ipynb is the executed copy of the
+latest saved version (Version 19) of the same notebook.
+MRNet-style baseline: https://www.kaggle.com/code/griraj/m3-mrnet-baseline , Version 4 (Tesla T4,
+3 folds x 3 seeds, final audit PASS). Macro AUROC 0.573 versus 0.568 for the selected ResNet18
+design; the paired 95% interval includes zero (see report Section on the MRNet-style baseline).
+
+No MRI data, radiology reports, identifiers, checkpoints or credentials are included.
